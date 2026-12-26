@@ -1,0 +1,3390 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cổ Chân Nhân: Xuân Thu Luân Hồi</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    .font-literary {
+      font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', 'Times New Roman', serif;
+    }
+    .prose-text p {
+      margin-bottom: 0.95rem;
+      line-height: 1.85;
+    }
+    .prose-text .dialogue {
+      padding-left: 0.9rem;
+      border-left: 2px solid var(--border);
+      font-style: italic;
+    }
+    .prose-text .thought {
+      color: var(--muted-foreground);
+      font-style: italic;
+    }
+    .prose-text .renzu {
+      margin: 1rem 0;
+      padding: 0.85rem 1rem;
+      border: 1px dashed var(--border);
+      border-radius: 0.5rem;
+      background: var(--content);
+      font-size: 0.94rem;
+      line-height: 1.75;
+    }
+    .prose-text .emphasis-red {
+      color: #b53437;
+      font-weight: 600;
+    }
+    .prose-text .emphasis-jade {
+      color: #2f7d6d;
+      font-weight: 600;
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.72; }
+      50% { opacity: 1; }
+    }
+    @keyframes hitShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    @keyframes floatUpFade {
+      0% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-34px) scale(1.08); }
+    }
+    .anim-enter {
+      animation: fadeSlideUp 0.42s ease-out both;
+    }
+    .anim-shake {
+      animation: hitShake 0.36s ease-in-out;
+    }
+    .float-dmg {
+      animation: floatUpFade 0.95s ease-out forwards;
+      pointer-events: none;
+    }
+    .choice-btn {
+      transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+    }
+    .choice-btn:not(:disabled):hover {
+      transform: translateX(4px);
+      border-color: #b53437;
+    }
+    .choice-btn:not(:disabled):active {
+      transform: translateX(2px) scale(0.995);
+    }
+    .seal-mark {
+      border: 1px solid #b53437;
+      color: #b53437;
+      font-family: Georgia, serif;
+      letter-spacing: 0.14em;
+    }
+    .scrollbar-thin::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .scrollbar-thin::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen overflow-x-hidden">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-[90vw] sm:max-w-xs pointer-events-none"></div>
+
+  <!-- TITLE SCREEN -->
+  <section id="title-screen" class="relative min-h-screen w-full flex flex-col items-center justify-center overflow-hidden px-5 py-10">
+    <canvas id="title-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+
+    <div class="relative z-10 w-full max-w-xl text-center flex flex-col items-center anim-enter">
+      <div class="seal-mark text-xs px-3 py-1 rounded-sm mb-5 uppercase select-none bg-[var(--card)]/70 backdrop-blur-sm">
+        Ma Đạo Sơ Hành · Thanh Mao Sơn
+      </div>
+
+      <!-- Ink Emblem SVG: Xuân Thu Thiền -->
+      <div class="mb-4 relative flex items-center justify-center" aria-hidden="true">
+        <svg viewBox="0 0 120 120" class="w-20 h-20 sm:w-24 sm:h-24" style="animation: pulseGlow 3.6s ease-in-out infinite;">
+          <circle cx="60" cy="60" r="46" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="4 5"/>
+          <circle cx="60" cy="60" r="36" fill="none" stroke="#b53437" stroke-opacity="0.65" stroke-width="1.2"/>
+          <!-- Stylised Xuân Thu Thiền Cicada -->
+          <path d="M60 22 C66 30, 68 42, 60 54 C52 42, 54 30, 60 22 Z" fill="#b53437" fill-opacity="0.82"/>
+          <path d="M56 36 C36 30, 22 46, 26 68 C34 70, 48 60, 56 46 Z" fill="none" stroke="#b53437" stroke-width="1.6"/>
+          <path d="M64 36 C84 30, 98 46, 94 68 C86 70, 72 60, 64 46 Z" fill="none" stroke="#b53437" stroke-width="1.6"/>
+          <path d="M58 46 C44 64, 34 80, 40 94 C49 88, 56 72, 60 56" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.2"/>
+          <path d="M62 46 C76 64, 86 80, 80 94 C71 88, 64 72, 60 56" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.2"/>
+          <circle cx="60" cy="30" r="2.2" fill="#e5b869"/>
+          <line x1="60" y1="54" x2="60" y2="96" stroke="#b53437" stroke-width="1.2" stroke-opacity="0.75"/>
+          <circle cx="60" cy="60" r="5" fill="none" stroke="#e5b869" stroke-width="1.1"/>
+        </svg>
+      </div>
+
+      <h1 class="font-literary text-4xl sm:text-5xl font-bold tracking-[0.12em] text-[var(--foreground)] mb-2">
+        CỔ CHÂN NHÂN
+      </h1>
+      <p class="font-literary text-base sm:text-lg text-[var(--muted-foreground)] tracking-[0.16em] uppercase mb-6">
+        Xuân Thu Luân Hồi
+      </p>
+
+      <blockquote class="font-literary italic text-sm sm:text-base text-[var(--muted-foreground)] max-w-md leading-relaxed mb-8 px-4 py-3 border-y border-[var(--border)] bg-[var(--card)]/75 backdrop-blur-sm">
+        “Trời đất bất nhân, coi vạn vật như chó rơm. Năm trăm năm tang thương, một con Xuân Thu Thiền nghịch chuyển quang âm — kiếp này, ta bước trên đường ma, tuyệt không quay đầu.”
+      </blockquote>
+
+      <div id="ng-plus-badge" class="hidden mb-5 text-xs px-3 py-1.5 rounded border border-[#b53437]/40 bg-[var(--card)]/90 text-[var(--foreground)]">
+        ✦ Đã thức tỉnh <span id="ng-plus-count" class="font-semibold text-[#b53437]">0</span> Ký Ức Tiền Kiếp · Khởi đầu nhận ưu thế Luân Hồi
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3 w-full max-w-sm">
+        <button id="btn-new-game" class="flex-1 px-6 py-3 rounded-md bg-[#9e2a2b] hover:bg-[#b53437] text-[#faf7f2] font-literary tracking-[0.1em] text-sm sm:text-base font-semibold transition shadow-sm cursor-pointer">
+          Khởi Hành
+        </button>
+        <button id="btn-continue" class="hidden flex-1 px-6 py-3 rounded-md border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--content)] text-[var(--foreground)] font-literary tracking-[0.08em] text-sm sm:text-base transition cursor-pointer">
+          Tiếp Tục
+        </button>
+      </div>
+
+      <div class="mt-4 flex flex-wrap items-center justify-center gap-4 text-xs text-[var(--muted-foreground)]">
+        <button id="btn-play-intro" class="underline underline-offset-4 hover:text-[var(--foreground)] transition cursor-pointer">
+          Xem Intro
+        </button>
+        <label class="underline underline-offset-4 hover:text-[var(--foreground)] transition cursor-pointer">
+          Chọn video máy (.mp4/.mov)
+          <input id="input-local-video" type="file" accept="video/*,.mov,.mp4,.webm" class="hidden" />
+        </label>
+        <button id="btn-open-codex-title" class="underline underline-offset-4 hover:text-[var(--foreground)] transition cursor-pointer">
+          Tàng Thư Các (<span id="title-ending-count">0/6</span>)
+        </button>
+        <button id="btn-sound-title" class="underline underline-offset-4 hover:text-[var(--foreground)] transition cursor-pointer">
+          Âm thanh: <span id="sound-label-title">Bật</span>
+        </button>
+        <button id="btn-test-sound" class="underline underline-offset-4 hover:text-[var(--foreground)] transition cursor-pointer">
+          🔊 Thử tiếng
+        </button>
+      </div>
+      <div id="local-video-badge" class="hidden mt-2 text-xs text-[#2f7d6d] flex items-center justify-center gap-2">
+        <span>✦ Đã nạp video: <b id="local-video-name"></b></span>
+        <button id="btn-clear-local-video" class="underline text-[var(--muted-foreground)] hover:text-[#b53437] cursor-pointer">Gỡ</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CINEMATIC INTRO SCREEN -->
+  <section id="intro-screen" class="hidden fixed inset-0 z-50 bg-[#0b0a0c] text-[#f5efe6] flex flex-col justify-between overflow-hidden select-none">
+    <canvas id="intro-canvas" class="absolute inset-0 w-full h-full block"></canvas>
+    <video id="intro-local-video" class="hidden absolute inset-0 w-full h-full object-contain bg-black" playsinline></video>
+
+    <!-- Top Cinematic Bar -->
+    <div class="relative z-10 flex items-center justify-between px-4 sm:px-8 py-4 bg-gradient-to-b from-black/80 to-transparent">
+      <div class="flex items-center gap-2.5">
+        <span class="seal-mark text-xs px-2.5 py-0.5 rounded-sm bg-black/50">序章 · KHAI THIÊN</span>
+        <span id="intro-scene-idx" class="text-xs font-mono text-white/70">1 / 6</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="btn-intro-tts" title="Bật/Tắt giọng đọc tiếng Trung (nếu trình duyệt hỗ trợ)" class="px-2.5 py-1 rounded border border-white/25 bg-black/40 hover:bg-black/70 text-xs text-white/85 cursor-pointer">
+          Giọng Trung: <span id="intro-tts-label">Bật</span>
+        </button>
+        <button id="btn-intro-skip" class="px-3.5 py-1 rounded border border-[#b53437]/70 bg-[#9e2a2b]/80 hover:bg-[#b53437] text-xs font-medium text-white cursor-pointer">
+          Bỏ qua Intro →
+        </button>
+      </div>
+    </div>
+
+    <!-- Center Title Slam (visible on final scene) -->
+    <div id="intro-center-title" class="hidden relative z-10 flex-1 flex flex-col items-center justify-center text-center px-6 pointer-events-none">
+      <div class="seal-mark text-xs px-3 py-1 mb-3 bg-black/50">古真人 · 春秋轮回</div>
+      <h2 class="font-literary text-4xl sm:text-6xl font-bold tracking-[0.18em] text-[#f5efe6] drop-shadow-lg">CỔ CHÂN NHÂN</h2>
+      <p class="font-literary text-sm sm:text-lg tracking-[0.26em] text-[#e5b869] uppercase mt-2">Xuân Thu Luân Hồi</p>
+    </div>
+
+    <!-- Bottom Subtitle & Progress Bar -->
+    <div id="intro-subtitles-wrap" class="relative z-10 px-5 sm:px-10 pb-6 pt-10 bg-gradient-to-t from-black/90 via-black/60 to-transparent text-center">
+      <div id="intro-zh" class="font-literary text-lg sm:text-2xl text-[#e5b869] tracking-[0.12em] mb-1.5 min-h-[2rem] drop-shadow"></div>
+      <div id="intro-vi" class="font-literary italic text-sm sm:text-base text-[#f5efe6]/90 max-w-2xl mx-auto min-h-[1.75rem]"></div>
+      <div class="mt-4 max-w-xl mx-auto h-1 rounded-full bg-white/15 overflow-hidden">
+        <div id="intro-progress-bar" class="h-full bg-[#b53437] transition-all duration-100" style="width:0%"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN GAME SCREEN -->
+  <div id="game-screen" class="hidden min-h-screen w-full flex flex-col">
+
+    <!-- Top Compact HUD -->
+    <header class="sticky top-0 z-30 w-full border-b border-[var(--border)] bg-[var(--card)]/95 backdrop-blur-md">
+      <div class="max-w-6xl mx-auto px-3 sm:px-5 py-2 flex items-center justify-between gap-2">
+        <!-- Left: Chapter & Realm -->
+        <div class="min-w-0 flex items-center gap-2 sm:gap-3">
+          <button id="btn-home" title="Về màn hình chính" class="shrink-0 w-8 h-8 rounded border border-[var(--border)] hover:bg-[var(--content)] flex items-center justify-center text-xs font-literary font-bold text-[#b53437] cursor-pointer">
+            古
+          </button>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span id="hud-chapter" class="font-literary font-semibold text-xs sm:text-sm truncate">Hồi I · Trùng Sinh</span>
+            </div>
+            <div id="hud-realm" class="text-xs text-[var(--muted-foreground)] truncate">Nhất Chuyển · Bính Đẳng (44%)</div>
+          </div>
+        </div>
+
+        <!-- Center: Compact Numeric Stats (Desktop) -->
+        <div class="hidden md:flex items-center gap-4 text-xs tabular-nums">
+          <div class="flex items-center gap-1.5" title="Sinh Lực">
+            <span class="text-[#b53437] font-semibold">HP</span>
+            <div class="w-20 h-2 rounded-full bg-[var(--content)] border border-[var(--card-border)] overflow-hidden">
+              <div id="hud-hp-bar" class="h-full bg-[#b53437] transition-all duration-300" style="width:100%"></div>
+            </div>
+            <span id="hud-hp" class="font-mono">100/100</span>
+          </div>
+          <div class="flex items-center gap-1.5" title="Chân Nguyên">
+            <span class="text-[#2f7d6d] font-semibold">CN</span>
+            <div class="w-20 h-2 rounded-full bg-[var(--content)] border border-[var(--card-border)] overflow-hidden">
+              <div id="hud-cn-bar" class="h-full bg-[#2f7d6d] transition-all duration-300" style="width:100%"></div>
+            </div>
+            <span id="hud-cn" class="font-mono">44/44</span>
+          </div>
+          <div class="flex items-center gap-1" title="Nguyên Thạch">
+            <span class="text-[#b8862d] font-semibold">NT</span>
+            <span id="hud-stones" class="font-mono font-semibold">15</span>
+          </div>
+        </div>
+
+        <!-- Right: Drawer & Utility Controls -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btn-drawer-gu" class="px-2.5 py-1.5 rounded border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--content)] text-xs font-medium flex items-center gap-1.5 cursor-pointer">
+            <span>Túi Cổ</span>
+            <span id="hud-gu-count" class="px-1.5 py-0.2 rounded bg-[var(--content)] font-mono text-xs">2</span>
+          </button>
+          <button id="btn-drawer-refine" class="px-2.5 py-1.5 rounded border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--content)] text-xs font-medium cursor-pointer hidden sm:inline-flex">
+            Hợp Luyện
+          </button>
+          <button id="btn-sound" title="Bật/Tắt âm thanh" class="w-8 h-8 rounded border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--content)] text-xs flex items-center justify-center cursor-pointer">
+            ♪
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Stat Strip -->
+      <div class="flex md:hidden items-center justify-between gap-2 px-3 py-1.5 border-t border-[var(--card-border)] text-xs tabular-nums bg-[var(--background)]/70">
+        <span class="flex items-center gap-1"><b class="text-[#b53437]">HP</b> <span id="m-hud-hp" class="font-mono">100/100</span></span>
+        <span class="flex items-center gap-1"><b class="text-[#2f7d6d]">CN</b> <span id="m-hud-cn" class="font-mono">44/44</span></span>
+        <span class="flex items-center gap-1"><b class="text-[#b8862d]">NT</b> <span id="m-hud-stones" class="font-mono">15</span></span>
+        <button id="btn-drawer-refine-m" class="text-xs underline underline-offset-2 text-[var(--muted-foreground)] cursor-pointer">Hợp Luyện</button>
+      </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="flex-1 w-full max-w-6xl mx-auto px-3 sm:px-5 py-4 sm:py-6 flex flex-col lg:flex-row gap-6">
+
+      <!-- Left / Center: Scene Banner + Story / Combat Area -->
+      <div class="flex-1 min-w-0 max-w-3xl mx-auto lg:mx-0 w-full">
+
+        <!-- Dynamic Ink-Wash Scene Banner -->
+        <div class="relative w-full h-36 sm:h-48 rounded-lg overflow-hidden border border-[var(--border)] bg-[var(--card)] mb-5">
+          <canvas id="scene-canvas" class="w-full h-full block"></canvas>
+          <div class="absolute inset-0 bg-gradient-to-t from-[var(--background)]/85 via-transparent to-transparent pointer-events-none"></div>
+          <div class="absolute bottom-3 left-4 right-4 flex items-end justify-between gap-3">
+            <div>
+              <div id="scene-location" class="text-xs uppercase tracking-[0.14em] text-[var(--muted-foreground)] font-medium">Đỉnh Thanh Mao · Kiếp Trước</div>
+              <h2 id="scene-title" class="font-literary text-xl sm:text-2xl font-bold text-[var(--foreground)] leading-snug">Huyết Chiến Chính Đạo</h2>
+            </div>
+            <button id="btn-skip-text" class="text-xs px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--card)]/85 text-[var(--muted-foreground)] hover:text-[var(--foreground)] shrink-0 cursor-pointer hidden">
+              Hiện hết
+            </button>
+          </div>
+        </div>
+
+        <!-- STORY PANEL -->
+        <article id="story-panel" class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-4 sm:p-7 shadow-sm">
+          <div id="story-text" class="prose-text font-literary text-[15px] sm:text-base text-[var(--foreground)] min-h-[160px] select-text"></div>
+
+          <!-- Outcome Alert Strip (shows what changed on entering this node) -->
+          <div id="node-delta" class="hidden my-4 px-3.5 py-2.5 rounded border border-[var(--card-border)] bg-[var(--content)] text-xs flex flex-wrap gap-2"></div>
+
+          <!-- Choices Container -->
+          <div id="choices-section" class="mt-6 pt-5 border-t border-[var(--card-border)]">
+            <div class="text-xs uppercase tracking-[0.12em] text-[var(--muted-foreground)] mb-3 flex items-center justify-between">
+              <span>Lựa chọn của ngươi</span>
+              <span class="hidden sm:inline font-mono">Phím 1–4</span>
+            </div>
+            <div id="choices-list" class="flex flex-col gap-2.5"></div>
+          </div>
+        </article>
+
+        <!-- COMBAT PANEL -->
+        <section id="combat-panel" class="hidden rounded-lg border border-[#b53437]/50 bg-[var(--card)] p-4 sm:p-6 shadow-sm">
+          <div class="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-[var(--card-border)]">
+            <div class="flex items-center gap-2">
+              <span class="seal-mark text-xs px-2 py-0.5 rounded-sm">ĐẤU PHÁP</span>
+              <span id="combat-turn-label" class="text-xs text-[var(--muted-foreground)] font-mono">Hiệp 1</span>
+            </div>
+            <span id="combat-intent" class="text-xs px-2.5 py-1 rounded bg-[var(--content)] border border-[var(--card-border)] text-[#b53437] font-medium"></span>
+          </div>
+
+          <!-- Combatants Arena -->
+          <div id="combat-arena" class="relative grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+            <!-- Player Box -->
+            <div id="combat-player-box" class="relative rounded-md border border-[var(--border)] bg-[var(--background)] p-3.5">
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-literary font-bold text-sm">Cổ Nguyệt Phương Nguyên</span>
+                <span id="combat-p-realm" class="text-xs text-[var(--muted-foreground)]">Nhất Chuyển</span>
+              </div>
+              <div class="space-y-1.5 text-xs tabular-nums">
+                <div class="flex justify-between"><span class="text-[#b53437]">Sinh Lực</span><span id="combat-p-hp-text" class="font-mono">100/100</span></div>
+                <div class="h-2 rounded-full bg-[var(--content)] overflow-hidden"><div id="combat-p-hp-bar" class="h-full bg-[#b53437] transition-all duration-300" style="width:100%"></div></div>
+                <div class="flex justify-between"><span class="text-[#2f7d6d]">Chân Nguyên</span><span id="combat-p-cn-text" class="font-mono">44/44</span></div>
+                <div class="h-2 rounded-full bg-[var(--content)] overflow-hidden"><div id="combat-p-cn-bar" class="h-full bg-[#2f7d6d] transition-all duration-300" style="width:100%"></div></div>
+              </div>
+              <div id="combat-p-buffs" class="mt-2 flex flex-wrap gap-1 min-h-[20px]"></div>
+            </div>
+
+            <!-- Enemy Box -->
+            <div id="combat-enemy-box" class="relative rounded-md border border-[#b53437]/40 bg-[var(--background)] p-3.5">
+              <div class="flex items-center justify-between mb-1">
+                <span id="combat-e-name" class="font-literary font-bold text-sm text-[#b53437]">Kẻ Địch</span>
+                <span id="combat-e-realm" class="text-xs text-[var(--muted-foreground)]">Nhất Chuyển</span>
+              </div>
+              <div class="space-y-1.5 text-xs tabular-nums">
+                <div class="flex justify-between"><span class="text-[#b53437]">Sinh Lực</span><span id="combat-e-hp-text" class="font-mono">80/80</span></div>
+                <div class="h-2 rounded-full bg-[var(--content)] overflow-hidden"><div id="combat-e-hp-bar" class="h-full bg-[#b53437] transition-all duration-300" style="width:100%"></div></div>
+                <div class="text-xs text-[var(--muted-foreground)] pt-1 leading-snug" id="combat-e-desc"></div>
+              </div>
+              <div id="combat-e-buffs" class="mt-2 flex flex-wrap gap-1 min-h-[20px]"></div>
+            </div>
+          </div>
+
+          <!-- Combat Log -->
+          <div id="combat-log" class="mb-4 max-h-36 overflow-y-auto scrollbar-thin rounded border border-[var(--card-border)] bg-[var(--background)] p-3 text-xs sm:text-sm font-literary space-y-1.5"></div>
+
+          <!-- Combat Actions -->
+          <div class="text-xs uppercase tracking-[0.12em] text-[var(--muted-foreground)] mb-2">Thúc động Cổ Trùng</div>
+          <div id="combat-actions" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+        </section>
+
+        <!-- ENDING PANEL -->
+        <section id="ending-panel" class="hidden rounded-lg border border-[var(--border)] bg-[var(--card)] p-5 sm:p-8 text-center shadow-sm anim-enter">
+          <div class="seal-mark inline-block text-xs px-3 py-1 rounded-sm mb-4">ĐẠI KẾT CỤC</div>
+          <h2 id="ending-title" class="font-literary text-2xl sm:text-3xl font-bold mb-2"></h2>
+          <p id="ending-subtitle" class="text-xs uppercase tracking-[0.14em] text-[#b53437] mb-5"></p>
+          <div id="ending-text" class="prose-text font-literary text-left text-[15px] sm:text-base max-w-xl mx-auto mb-6"></div>
+          <div id="ending-stats" class="grid grid-cols-2 sm:grid-cols-4 gap-2 max-w-lg mx-auto mb-6 text-xs"></div>
+          <div class="flex flex-col sm:flex-row gap-3 justify-center">
+            <button id="btn-rebirth" class="px-6 py-2.5 rounded-md bg-[#9e2a2b] hover:bg-[#b53437] text-[#faf7f2] font-literary text-sm font-semibold tracking-wider cursor-pointer">
+              Thúc Động Xuân Thu Thiền (Chơi Lại + Ký Ức)
+            </button>
+            <button id="btn-ending-codex" class="px-5 py-2.5 rounded-md border border-[var(--border)] hover:bg-[var(--content)] text-sm cursor-pointer">
+              Xem Tàng Thư Các
+            </button>
+          </div>
+        </section>
+
+        <!-- Bottom subtle utility strip -->
+        <footer class="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] px-1">
+          <span id="save-status">Đã tự động lưu ký ức</span>
+          <div class="flex items-center gap-3">
+            <button id="btn-open-log" class="hover:text-[var(--foreground)] underline underline-offset-4 cursor-pointer">Nhật ký</button>
+            <button id="btn-open-codex" class="hover:text-[var(--foreground)] underline underline-offset-4 cursor-pointer">Kết cục (<span id="footer-ending-count">0/6</span>)</button>
+            <button id="btn-restart" class="hover:text-[#b53437] underline underline-offset-4 cursor-pointer">Khởi lại</button>
+          </div>
+        </footer>
+      </div>
+
+      <!-- Right Sidebar (Desktop Profile Overview) -->
+      <aside class="hidden lg:flex flex-col gap-4 w-72 shrink-0">
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-4">
+          <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-[var(--card-border)]">
+            <span class="font-literary font-bold text-sm">Cổ Nguyệt Phương Nguyên</span>
+            <span id="side-rank-tag" class="text-xs px-1.5 py-0.5 rounded bg-[var(--content)] border border-[var(--card-border)] font-mono">1 chuyển</span>
+          </div>
+          <div class="space-y-2.5 text-xs">
+            <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Tư chất</span><span id="side-aptitude" class="font-medium">Bính Đẳng (44%)</span></div>
+            <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Chân nguyên</span><span id="side-essence-type" class="font-medium text-[#2f7d6d]">Thanh Đồng</span></div>
+            <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Mưu Lược</span><span id="side-cunning" class="font-mono font-semibold">35</span></div>
+            <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Tâm Ma</span><span id="side-demonic" class="font-mono font-semibold text-[#b53437]">40</span></div>
+            <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Uy Vọng</span><span id="side-rep" class="font-mono font-semibold">20</span></div>
+            <div class="pt-1">
+              <div class="flex justify-between text-xs text-[var(--muted-foreground)] mb-1">
+                <span>Đạo tâm</span>
+                <span id="side-align-label">Ngụy Trang</span>
+              </div>
+              <div class="h-2 rounded-full bg-[var(--content)] border border-[var(--card-border)] overflow-hidden relative">
+                <div id="side-demonic-bar" class="h-full bg-[#b53437] transition-all duration-300" style="width:40%"></div>
+              </div>
+              <div class="flex justify-between text-xs text-[var(--muted-foreground)] mt-0.5">
+                <span>Chính diện</span>
+                <span>Ma đạo</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-4">
+          <div class="flex items-center justify-between pb-2 mb-2.5 border-b border-[var(--card-border)]">
+            <span class="font-literary font-bold text-sm">Cổ Trùng Đang Giữ</span>
+            <button id="side-open-refine" class="text-xs text-[#b53437] hover:underline cursor-pointer">Hợp luyện →</button>
+          </div>
+          <div id="side-gu-list" class="space-y-2 text-xs"></div>
+        </div>
+
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-4">
+          <div class="text-xs uppercase tracking-[0.12em] text-[var(--muted-foreground)] mb-2">Lời Khắc Tâm</div>
+          <p id="side-quote" class="font-literary italic text-xs text-[var(--muted-foreground)] leading-relaxed">
+            “Không có cổ trùng vô dụng, chỉ có cổ sư vô dụng.”
+          </p>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- SLIDE-OVER DRAWER / MODAL (Gu Bag, Refinement, Log, Codex) -->
+  <div id="drawer-backdrop" class="hidden fixed inset-0 z-40 bg-black/50 backdrop-blur-[2px] flex justify-end">
+    <div id="drawer-panel" class="w-full max-w-md h-full bg-[var(--card)] border-l border-[var(--border)] flex flex-col shadow-xl">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-[var(--border)] shrink-0">
+        <div class="flex items-center gap-1 overflow-x-auto scrollbar-thin whitespace-nowrap">
+          <button data-tab="profile" class="drawer-tab px-2.5 py-1 rounded text-xs font-medium cursor-pointer">Hồ Sơ</button>
+          <button data-tab="gu" class="drawer-tab px-2.5 py-1 rounded text-xs font-medium cursor-pointer">Túi Cổ</button>
+          <button data-tab="refine" class="drawer-tab px-2.5 py-1 rounded text-xs font-medium cursor-pointer">Hợp Luyện</button>
+          <button data-tab="log" class="drawer-tab px-2.5 py-1 rounded text-xs font-medium cursor-pointer">Nhật Ký</button>
+          <button data-tab="codex" class="drawer-tab px-2.5 py-1 rounded text-xs font-medium cursor-pointer">Tàng Thư</button>
+        </div>
+        <button id="btn-close-drawer" class="w-7 h-7 rounded border border-[var(--border)] hover:bg-[var(--content)] text-xs flex items-center justify-center shrink-0 ml-2 cursor-pointer">✕</button>
+      </div>
+      <div id="drawer-body" class="flex-1 overflow-y-auto scrollbar-thin p-4 space-y-3 text-sm"></div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* =========================================================
+         1. DATA: GU WORMS, RECIPES, ENEMIES, ENDINGS, QUOTES
+         ========================================================= */
+      const SAVE_KEY = "co_chan_nhan_save_v1";
+      const META_KEY = "co_chan_nhan_meta_v1";
+
+      const RANK_LABELS = {
+        1: "Nhất Chuyển",
+        2: "Nhị Chuyển",
+        3: "Tam Chuyển",
+        4: "Tứ Chuyển",
+        5: "Ngũ Chuyển",
+        6: "Lục Chuyển (Tiên Cổ)"
+      };
+
+      const GU_DB = {
+        xuan_thu_thien: {
+          id: "xuan_thu_thien", name: "Xuân Thu Thiền", rank: 6, path: "Trụ Đạo",
+          desc: "Thần bí Tiên Cổ đứng thứ bảy trong Thập Đại Kỳ Cổ. Ngủ say trong không khiếu; khi sắp bỏ mạng có thể tự bạo nghịch chuyển dòng sông thời gian.",
+          combat: null
+        },
+        nguyet_quang: {
+          id: "nguyet_quang", name: "Nguyệt Quang Cổ", rank: 1, path: "Nguyệt Đạo",
+          desc: "Bổn mệnh cổ của Cổ Nguyệt gia tộc. Bắn ra nguyệt nhận màu lam nhạt sắc bén.",
+          combat: { cost: 14, label: "Nguyệt Nhận", dmg: 22, info: "22 ST" }
+        },
+        tuu_trung: {
+          id: "tuu_trung", name: "Tửu Trùng", rank: 1, path: "Thực Đạo",
+          desc: "Di tàng Hoa Tửu Hành Giả. Tinh luyện chân nguyên lên một tiểu cảnh giới và bổ sung lực chiến.",
+          combat: { cost: 0, label: "Tinh Luyện Tửu Khí", healCn: 26, dmgBoost: 0.35, info: "+26 CN, +35% ST kế" }
+        },
+        ngoc_bi: {
+          id: "ngoc_bi", name: "Ngọc Bì Cổ", rank: 1, path: "Phòng Ngự",
+          desc: "Hóa da thịt cứng bóng như ngọc bích, giảm đáng kể sát thương gánh chịu.",
+          combat: { cost: 12, label: "Ngọc Bì Hộ Thể", shield: 28, info: "+28 Giáp" }
+        },
+        bach_thi: {
+          id: "bach_thi", name: "Bạch Thỉ Cổ", rank: 1, path: "Lực Đạo",
+          desc: "Ban thêm một lợn trắng lực, vừa công vừa phòng cường kiện.",
+          combat: { cost: 15, label: "Bạch Thỉ Xung Kích", dmg: 27, shield: 12, info: "27 ST, +12 Giáp" }
+        },
+        thao_nhan: {
+          id: "thao_nhan", name: "Địa Thính Nhục Nhĩ Thảo", rank: 2, path: "Trinh Sát",
+          desc: "Cắm rễ xuống đất, nghe thấu âm thanh quanh dặm. Phá giải mưu kế và lộ điểm yếu địch.",
+          combat: { cost: 12, label: "Thính Giác Phá Trận", dmg: 18, vuln: true, info: "18 ST, +40% ST nhận vào địch" }
+        },
+        nguyet_toan: {
+          id: "nguyet_toan", name: "Nguyệt Toàn Cổ", rank: 2, path: "Nguyệt Đạo",
+          desc: "Hợp luyện từ Nguyệt Quang Cổ. Nguyệt nhận uốn cong khó lường, xuyên thủng phòng ngự.",
+          combat: { cost: 20, label: "Nguyệt Toàn Trảm", dmg: 40, pierce: true, info: "40 ST xuyên giáp" }
+        },
+        tu_vi_tuu_trung: {
+          id: "tu_vi_tuu_trung", name: "Tứ Vị Tửu Trùng", rank: 2, path: "Thực Đạo",
+          desc: "Cấp cao của Tửu Trùng, hòa quyện chua cay đắng ngọt. Khôi phục chân nguyên và trị thương nhẹ.",
+          combat: { cost: 0, label: "Tứ Vị Tinh Nguyên", healCn: 40, healHp: 22, dmgBoost: 0.4, info: "+40 CN, +22 HP, +40% ST" }
+        },
+        hac_thi: {
+          id: "hac_thi", name: "Hắc Thỉ Cổ", rank: 2, path: "Lực Đạo",
+          desc: "Lực đạo cuồng bạo của hắc trư hoang dã, đấm nát hộ thể chân nguyên kẻ địch.",
+          combat: { cost: 22, label: "Hắc Thỉ Phá Sơn", dmg: 48, vuln: true, info: "48 ST, phá giáp địch" }
+        },
+        cuu_diep_sinh_co: {
+          id: "cuu_diep_sinh_co", name: "Cửu Diệp Sinh Cơ Thảo", rank: 2, path: "Trị Liệu",
+          desc: "Chín phiến lá sinh cơ dạt dào, có thể nhanh chóng khép lại miệng vết thương sâu.",
+          combat: { cost: 18, label: "Sinh Cơ Hồi Phục", healHp: 56, info: "+56 HP" }
+        },
+        thien_nguyen_bao_lien: {
+          id: "thien_nguyen_bao_lien", name: "Thiên Nguyên Bảo Liên", rank: 3, path: "Dưỡng Nguyên",
+          desc: "Kỳ cổ ẩn sâu trong thạch động Hoa Tửu Hành Giả. Không cần luyện hóa vẫn liên tục sinh ra Nguyên Thạch & Chân Nguyên.",
+          combat: { cost: 0, label: "Bảo Liên Tụ Nguyên", healCn: 48, healHp: 28, info: "+48 CN, +28 HP (0 CN)" }
+        },
+        am_do: {
+          id: "am_do", name: "Ám Độ Cổ", rank: 3, path: "Ám Đạo",
+          desc: "Hòa bóng đêm vào thân thể, ẩn mình tuyệt hảo và xuất kích trí mạng từ hư không.",
+          combat: { cost: 22, label: "Ám Độ Đoạt Mệnh", dmg: 38, dodge: true, info: "38 ST + Né 100% đòn kế" }
+        },
+        bang_co: {
+          id: "bang_co", name: "Băng Cốt Cổ", rank: 3, path: "Băng Đạo",
+          desc: "Hàn khí của Bắc Minh Băng Phách. Đóng băng gân cốt kẻ địch trong chớp mắt.",
+          combat: { cost: 26, label: "Băng Cốt Phong Ấn", dmg: 52, stun: true, info: "52 ST + Choáng 1 lượt" }
+        },
+        huyet_nguyet: {
+          id: "huyet_nguyet", name: "Huyết Nguyệt Cổ", rank: 3, path: "Huyết Đạo",
+          desc: "Cổ trùng ma đạo đáng sợ hợp luyện từ Nguyệt Toàn Cổ & tinh huyết. Nguyệt nhận đỏ rực hút sinh lực!",
+          combat: { cost: 26, label: "Huyết Nguyệt Hút Hồn", dmg: 64, drain: 28, info: "64 ST, hút 28 HP" }
+        },
+        huyet_khieu: {
+          id: "huyet_khieu", name: "Huyết Khiếu Cổ", rank: 4, path: "Huyết Đạo",
+          desc: "Át chủ bài tàn độc của Cổ Nguyệt Nhất Đại. Dùng máu huyết thân tộc cưỡng ép nâng tư chất không khiếu lên Giáp Đẳng!",
+          combat: { cost: 32, label: "Huyết Hải Thôn Phệ", dmg: 82, drain: 38, info: "82 ST, hút 38 HP" }
+        },
+        cot_nhuc_doan_vien: {
+          id: "cot_nhuc_doan_vien", name: "Cốt Nhục Đoàn Viên Cổ", rank: 3, path: "Cốt Đạo",
+          desc: "Truyền thừa Bạch Cốt Sơn. Cho phép hai cổ sư chia sẻ và cộng hưởng chân nguyên vượt cấp.",
+          combat: { cost: 24, label: "Bạch Cốt Xuyên Tâm", dmg: 68, vuln: true, info: "68 ST + phá giáp" }
+        },
+        kho_luc: {
+          id: "kho_luc", name: "Khổ Lực Cổ", rank: 4, path: "Lực Đạo",
+          desc: "Thương thế càng nặng, lực đạo bùng phát càng kinh người. Tinh túy của Lực Đạo cổ sư!",
+          combat: { cost: 24, label: "Khổ Lực Bộc Phát", dmg: 92, dmgBoost: 0.35, info: "92 ST, +35% ST kế" }
+        },
+        toan_luc_di_pho: {
+          id: "toan_luc_di_pho", name: "Toàn Lực Dĩ Phó Cổ", rank: 4, path: "Lực Đạo",
+          desc: "Cổ trùng trân quý từ Diễn Võ Trường Thương Gia Thành, đánh thức toàn bộ thú ảnh lực đạo!",
+          combat: { cost: 30, label: "Thú Ảnh Oanh Kích", dmg: 112, shield: 20, info: "112 ST, +20 Giáp" }
+        },
+        dinh_tien_du: {
+          id: "dinh_tien_du", name: "Định Tiên Du", rank: 6, path: "Vũ Đạo (Tiên Cổ)",
+          desc: "Tiên Cổ Lục Chuyển lấp lánh ánh bích ngọc! Chỉ cần nhớ rõ cảnh sắc nơi muốn tới, có thể xuyên qua không gian trong chớp mắt.",
+          combat: { cost: 35, label: "Tiên Du Độ Không", dmg: 148, pierce: true, dodge: true, info: "148 ST xuyên giáp + Né 100%" }
+        }
+      };
+
+      const RECIPES = [
+        {
+          id: "rec_nguyet_toan",
+          result: "nguyet_toan",
+          requires: ["nguyet_quang"],
+          cost: 30,
+          baseChance: 72,
+          hint: "Cần Nguyệt Quang Cổ + 30 NT. Tăng uy lực công kích xuyên giáp."
+        },
+        {
+          id: "rec_tu_vi",
+          result: "tu_vi_tuu_trung",
+          requires: ["tuu_trung"],
+          cost: 40,
+          baseChance: 68,
+          hint: "Cần Tửu Trùng + 40 NT. Hồi Chân Nguyên vượt trội và trị thương."
+        },
+        {
+          id: "rec_hac_thi",
+          result: "hac_thi",
+          requires: ["bach_thi"],
+          cost: 35,
+          baseChance: 70,
+          hint: "Cần Bạch Thỉ Cổ + 35 NT. Lực đạo cường hãn phá giáp."
+        },
+        {
+          id: "rec_huyet_nguyet",
+          result: "huyet_nguyet",
+          requires: ["nguyet_toan"],
+          cost: 55,
+          baseChance: 62,
+          minDemonic: 35,
+          hint: "Cần Nguyệt Toàn Cổ + 55 NT + Tâm Ma ≥ 35. Nguyệt nhận ma đạo hút máu!"
+        },
+        {
+          id: "rec_toan_luc",
+          result: "toan_luc_di_pho",
+          requires: ["hac_thi"],
+          cost: 75,
+          baseChance: 66,
+          hint: "Cần Hắc Thỉ Cổ + 75 NT. Thăng hoa thành Tứ Chuyển Lực Đạo!"
+        }
+      ];
+
+      const ENEMIES = {
+        mock_bully: {
+          id: "mock_bully", name: "Cổ Nguyệt Mạc Nhan", realm: "Nhất Chuyển Sơ Giai",
+          maxHp: 68, atk: 12, desc: "Đệ tử thiên tài Mạc gia, ra tay kiêu ngạo nhưng kinh nghiệm thực chiến non nớt.",
+          moves: [
+            { name: "Nguyệt Nhận Lam", mult: 1.0, text: "Mạc Nhan bắn ra một đạo nguyệt nhận lạnh lùng!" },
+            { name: "Chưởng Phong Tập Kích", mult: 1.25, text: "Hắn dồn chân nguyên chém ngang sườn ngươi!" }
+          ],
+          reward: { stones: 20, cunning: 4, rep: 8 },
+          winNext: "ch2_extort",
+          loseNext: "ending_cicada_death"
+        },
+        fang_zheng: {
+          id: "fang_zheng", name: "Cổ Nguyệt Phương Chính", realm: "Nhất Chuyển Đỉnh Phong (Giáp Đẳng)",
+          maxHp: 95, atk: 16, desc: "Đệ đệ song sinh mang tư chất 90%. Trên mặt đầy vẻ phẫn nộ muốn vượt qua ngươi.",
+          moves: [
+            { name: "Nguyệt Quang Liên Trảm", mult: 1.0, text: "Phương Chính liên tục phóng hai đạo nguyệt nhận!" },
+            { name: "Ngọc Bì Hộ Thân", mult: 0.5, shield: 16, text: "Hắn dựng ánh ngọc phòng thủ rồi phản công!" },
+            { name: "Toàn Lực Nhất Kích", mult: 1.4, text: "Phương Chính gầm lên dồn sạch Thanh Đồng chân nguyên!" }
+          ],
+          reward: { stones: 30, cunning: 6, rep: 12 },
+          winNext: "ch2_breakthrough",
+          loseNext: "ending_cicada_death"
+        },
+        wolf_king: {
+          id: "wolf_king", name: "Cuồng Điện Lang Vương", realm: "Nhị Chuyển Đỉnh Phong (Thú Vương)",
+          maxHp: 145, atk: 22, desc: "Ánh chớp điện quấn quanh bộ lông xám bạc. Mỗi cú vồ mang theo tiếng sấm xé gió!",
+          moves: [
+            { name: "Lôi Trảo Xé Thịt", mult: 1.05, text: "Lang Vương vồ tới với bộ vuốt tỏa điện quang!" },
+            { name: "Cuồng Điện Hào Hú", mult: 0.85, shield: 18, text: "Tiếng hú chói tai làm rung chuyển màng nhĩ và kết lá chắn lôi điện!" },
+            { name: "Thiên Lôi Phác Sát", mult: 1.45, text: "Cả thân sói hóa thành tia sét xanh bổ thẳng xuống!" }
+          ],
+          reward: { stones: 55, cunning: 10, rep: 15, gu: "bach_thi" },
+          winNext: "ch4_tie_xue_leng",
+          loseNext: "ending_cicada_death"
+        },
+        bai_ning_bing: {
+          id: "bai_ning_bing", name: "Bạch Ngưng Băng", realm: "Tam Chuyển (Bắc Minh Băng Phách)",
+          maxHp: 180, atk: 26, desc: "Bạch y tung bay giữa gió tuyết, tóc bạc mắt xanh lạnh thấu xương. Băng nhận của hắn sắc hơn cả dao thép!",
+          moves: [
+            { name: "Băng Nhận Phi Tuyết", mult: 1.05, text: "Bạch Ngưng Băng vung tay, ba lưỡi băng nhận cắt gió bay tới!" },
+            { name: "Sương Giáp Hàn Khí", mult: 0.7, shield: 24, text: "Tầng sương giá dày đặc phủ kín thân ảnh bạch y!" },
+            { name: "Băng Phong Nhất Trảm", mult: 1.5, text: "Đao băng ngưng tụ hàn khí cực hạn chém thẳng xuống!" }
+          ],
+          reward: { stones: 45, cunning: 12, gu: "bang_co" },
+          winNext: "ch4_blood_sea",
+          loseNext: "ch4_blood_sea_saved"
+        },
+        first_gen: {
+          id: "first_gen", name: "Cổ Nguyệt Nhất Đại", realm: "Ngũ Chuyển (Huyết Đạo Cương Thi)",
+          maxHp: 245, atk: 32, desc: "Tổ tiên Cổ Nguyệt sống nghìn năm dưới đáy núi trong bộ dạng huyết thi. Toàn thân sôi sục mùi tanh nồng của biển máu!",
+          moves: [
+            { name: "Huyết Đạo Xích Mâu", mult: 1.0, text: "Lão quái ném một cây trường mâu máu đỏ rực xuyên qua không khí!" },
+            { name: "Huyết Hải Thôn Sinh", mult: 0.85, drain: 18, text: "Sóng máu dâng lên hút lấy tinh huyết xung quanh để vá lại thi thể!" },
+            { name: "Huyết Lô Vạn Tượng", mult: 1.5, text: "Biển máu cuộn trào như miệng quỷ, nuốt chửng mọi ánh sáng!" }
+          ],
+          reward: { stones: 100, cunning: 20, gu: "huyet_khieu" },
+          winNext: "ch5_post_boss",
+          loseNext: "ending_cicada_death"
+        },
+        bai_cot_tu: {
+          id: "bai_cot_tu", name: "Bạch Cốt Quân Vương", realm: "Tam Chuyển Đỉnh Phong (Khô Lâu Vương)",
+          maxHp: 270, atk: 34, desc: "Hài cốt khổng lồ canh giữ truyền thừa Bạch Cốt Sơn, xương trắng cứng hơn tinh thiết!",
+          moves: [
+            { name: "Cốt Mâu Xuyên Không", mult: 1.05, text: "Hàng loạt mũi xương nhọn hoắt phóng ra từ mặt đất!" },
+            { name: "Cốt Giáp Hộ Thân", mult: 0.7, shield: 30, text: "Lớp xương trắng quấn chặt quanh thân hóa thành giáp dày!" },
+            { name: "Bạch Cốt Trấn Sơn", mult: 1.45, text: "Bàn tay xương khổng lồ giáng thẳng xuống đỉnh đầu ngươi!" }
+          ],
+          reward: { stones: 90, cunning: 12, gu: "cot_nhuc_doan_vien" },
+          winNext: "ch6_shang_caravan",
+          loseNext: "ending_cicada_death"
+        },
+        ju_kai_bi: {
+          id: "ju_kai_bi", name: "Cự Khai Bi", realm: "Tứ Chuyển Đỉnh Phong (Lực Đạo)",
+          maxHp: 330, atk: 38, desc: "Bá chủ Diễn Võ Trường Thương Gia Thành! Mỗi cú đấm đều vang tiếng sấm rền.",
+          moves: [
+            { name: "Toàn Lực Quyền Cương", mult: 1.1, text: "Cự Khai Bi lao tới như mãnh thú, quyền phong xé rách không khí!" },
+            { name: "Thiết Bì Hộ Thể", mult: 0.65, shield: 35, text: "Cơ bắp cuồn cuộn ánh đồng thau ngăn chặn mọi đòn đánh!" },
+            { name: "Khai Sơn Tiệt Lưu", mult: 1.5, text: "Hắn tung trọn lực lượng Tứ Chuyển Lực Đạo giáng xuống!" }
+          ],
+          reward: { stones: 120, rep: 20, gu: "toan_luc_di_pho" },
+          winNext: "ch7_three_kings",
+          loseNext: "ending_cicada_death"
+        },
+        tie_ruo_nan: {
+          id: "tie_ruo_nan", name: "Thiết Nhược Nam & Tứ Lão", realm: "Tứ Chuyển (Chính Đạo Vây Sát)",
+          maxHp: 390, atk: 42, desc: "Thiếu nữ Thiết Gia dẫn theo Tứ Lão vây chặt Tam Vương Sơn, quyết bắt sống ngươi đền mạng cho Thiết Huyết Lãnh!",
+          moves: [
+            { name: "Thiết Tỏa Liên Hoàn", mult: 1.0, text: "Xích sắt linh khí bắn ra từ bốn phía siết chặt không gian!" },
+            { name: "Chính Khí Trận Pháp", mult: 0.75, shield: 40, text: "Tứ Lão Thiết Gia kết trận phòng ngự kiên cố!" },
+            { name: "Phá Ma Nhất Kích", mult: 1.45, text: "Thiết Nhược Nam dồn toàn bộ chân nguyên chém thẳng xuống!" }
+          ],
+          reward: { stones: 150, cunning: 18, demonic: 10 },
+          winNext: "ch7_refine_immortal",
+          loseNext: "ending_cicada_death"
+        },
+        tam_vuong_ho_ve: {
+          id: "tam_vuong_ho_ve", name: "Ma Hồn Tam Vương", realm: "Ngũ Chuyển (Tàn Hồn Phúc Địa)",
+          maxHp: 460, atk: 46, desc: "Tàn hồn của Ba Vị Ma Đầu Ngũ Chuyển hợp nhất bảo vệ di tàng Tam Vương Sơn!",
+          moves: [
+            { name: "Tam Hồn Oanh Kích", mult: 1.1, text: "Ba luồng ma khí bùng nổ đồng thời!" },
+            { name: "Hồn Đạo Thôn Phệ", mult: 0.9, drain: 26, text: "Ma hồn hút lấy sinh cơ xung quanh!" },
+            { name: "Ma Vương Giáng Lâm", mult: 1.55, text: "Bầu trời Tam Vương Sơn tối sầm, uy áp Ngũ Chuyển đè nát mặt đất!" }
+          ],
+          reward: { stones: 220, cunning: 20, rep: 20 },
+          winNext: "ch8_hu_immortal_hub",
+          loseNext: "ending_cicada_death"
+        }
+      };
+
+      const ENDINGS = {
+        ma_dao_chi_chu: {
+          id: "ma_dao_chi_chu",
+          title: "Ma Đạo Chi Chủ",
+          subtitle: "Kết Cục Chính Thống · Phá Vây Thanh Mao",
+          badge: "Chính Thống",
+          text: [
+            "<p>Hàn băng phủ trắng trời đất. Cổ Nguyệt Sơn Trại nghìn năm lịch sử trong chớp mắt chìm vào bức tượng tuyết vĩnh hằng. Cổ Nguyệt Nhất Đại hóa tro bụi, Thiết Huyết Lãnh chôn thân nơi biển máu.</p>",
+            "<p>Giữa ranh giới sinh tử, ngươi lấy ra át chủ bài cuối cùng, cùng <span class='emphasis-jade'>Bạch Ngưng Băng</span> lập xuống minh ước phá vây. Tư chất trong không khiếu đã nhờ <b>Huyết Khiếu Cổ</b> mà nhảy vọt lên <b>Giáp Đẳng 90%</b>!</p>",
+            "<p class='thought'>“Thanh Mao Sơn quá nhỏ. Bạch Cốt Sơn, Tam Vương Truyền Thừa, Ngũ Vực Cửu Thiên... ta đến đây!”</p>",
+            "<p>Hai bóng người — một hắc y lạnh lùng, một bạch y tuyệt diễm — bước khỏi màn tuyết, hướng về thế giới rộng lớn vô biên phía trước.</p>"
+          ]
+        },
+        huyet_hai_tan_to: {
+          id: "huyet_hai_tan_to",
+          title: "Huyết Hải Tân Tổ",
+          subtitle: "Tà Ma Độc Tôn · Nghịch Thiên Huyết Đạo",
+          badge: "Cực Ma",
+          text: [
+            "<p>Ngươi không hề mềm lòng. Khi Cổ Nguyệt Nhất Đại suy yếu, ngươi trực tiếp cướp lấy trận nhãn Huyết Hải, dùng chính máu của cả Cổ Nguyệt Sơn Trại để tưới tẩm không khiếu của mình.</p>",
+            "<p>Tiếng gào thét của Phương Chính tan biến vào biển máu. <span class='emphasis-red'>Huyết Khiếu Cổ</span> phát sáng chói lòa, không chỉ nâng tư chất lên cực hạn mà còn để lại trên người ngươi khí tức Huyết Đạo lệnh toàn bộ Chính Đạo Nam Cương phải khiếp sợ truy nã.</p>",
+            "<p class='thought'>“Chính đạo gọi ta là ma đầu? Được thôi — ma đầu thì ma đầu. Kẻ sống sót mới có quyền viết lại lịch sử.”</p>"
+          ]
+        },
+        doc_co_ma_ton: {
+          id: "doc_co_ma_ton",
+          title: "Độc Cô Ma Tôn",
+          subtitle: "Vô Tình Đỉnh Cao · Phản Bội Bạch Ngưng Băng",
+          badge: "Tàn Khốc",
+          text: [
+            "<p>Ngay khoảnh khắc Bạch Ngưng Băng quay lưng đối mặt hàn triều, một đạo huyết nhận lạnh lẽo đã xuyên qua tâm mạch hắn. Ánh mắt xanh biếc của thiếu niên bạch y mở to, không phải oán hận mà là một thoáng kinh ngạc rồi bật cười nhẹ.</p>",
+            "<p>Ngươi đoạt lấy toàn bộ di vật và Băng Cốt Cổ, một mình đạp tuyết rời Thanh Mao Sơn. Thế gian này, ngay cả đồng minh cũng chỉ là quân cờ để giẫm lên bước tiếp.</p>",
+            "<p class='thought'>“Tình cảm là xiềng xích. Cô độc, mới là giáp hộ thân kiên cố nhất.”</p>"
+          ]
+        },
+        chinh_dao_nguy_quan: {
+          id: "chinh_dao_nguy_quan",
+          title: "Chính Đạo Ngụy Quân",
+          subtitle: "Mặt Nạ Nhân Nghĩa · Lãnh Chúa Sơn Trại",
+          badge: "Quyền Mưu",
+          text: [
+            "<p>Ngươi liên thủ với Thiết Nhược Nam chém giết Cổ Nguyệt Nhất Đại, giữ lại phần lớn mạng sống cho tộc nhân và đẩy mọi tội lỗi lên đầu tiền nhân cùng những gia lão đã chết.</p>",
+            "<p>Dưới danh nghĩa “anh hùng cứu trại”, ngươi trở thành người nắm quyền tối cao tại Cổ Nguyệt Sơn Trại mới dựng. Không ai biết rằng trong bóng đêm, mỗi tháng ngươi vẫn âm thầm luyện chế cổ trùng cấm kỵ chuẩn bị cho ngày cất cánh bay cao.</p>",
+            "<p class='thought'>“Ánh sáng rực rỡ nhất chính là lớp bóng tối hoàn hảo nhất.”</p>"
+          ]
+        },
+        an_the_doc_hanh: {
+          id: "an_the_doc_hanh",
+          title: "Ẩn Thế Độc Hành",
+          subtitle: "Minh Triết Bảo Thân · Rời Khỏi Huyết Cục",
+          badge: "Cơ Trí",
+          text: [
+            "<p>Nhìn cảnh ba bên Cổ Nguyệt Nhất Đại, Thiết Huyết Lãnh và Bạch Ngưng Băng lưỡng bại câu thương, ngươi không tham lam liều mạng. Dưới lớp Ám Độ và sương mù dày đặc, ngươi lặng lẽ rời khỏi Thanh Mao Sơn với đầy ắp Nguyên Thạch cùng Thiên Nguyên Bảo Liên.</p>",
+            "<p>Ba ngày sau, tin Thanh Mao Sơn hóa thành núi băng vang khắp Nam Cương. Trên một quán trà ven đường, một thiếu niên áo xám nhấp chén rượu nhạt, khóe môi khẽ cong lên.</p>",
+            "<p class='thought'>“Giữ lại mạng sống, chính là thắng lợi lớn nhất của một cổ sư.”</p>"
+          ]
+        },
+        xuan_thu_luan_hoi: {
+          id: "xuan_thu_luan_hoi",
+          title: "Xuân Thu Luân Hồi",
+          subtitle: "Nghịch Chuyển Quang Âm · Tái Khởi Kiếp Này",
+          badge: "Luân Hồi",
+          text: [
+            "<p>Cái chết ập tới lạnh ngắt. Xương cốt vỡ vụn, sinh cơ cạn kiệt.</p>",
+            "<p>Đúng khoảnh khắc ý thức sắp tan biến, sâu trong không khiếu vang lên tiếng ve sầu thanh thúy — <span class='emphasis-red'>Xuân Thu Thiền</span> bung cánh tự bạo! Dòng sông thời gian trắng xóa cuộn trào, xé nát cả đất trời và kéo linh hồn ngươi rơi ngược về đêm mưa năm mười lăm tuổi...</p>",
+            "<p class='thought'>“Lại một lần nữa... Kiếp này, ta tuyệt không phạm lại sai lầm vừa rồi.”</p>"
+          ]
+        }
+      };
+
+      const QUOTES = [
+        "“Trên thế giới này không có người hay vật nào đáng tin hơn chính bản thân mình.”",
+        "“Không có cổ trùng vô dụng, chỉ có cổ sư vô dụng.”",
+        "“Chính tà chỉ là mặt nạ. Thứ duy nhất vĩnh hằng là lợi ích.”",
+        "“Nhân Tổ mất đi tự do, nhưng đổi lại được dũng khí bước về phía trước.”",
+        "“Cuộc đời như sóng dữ, người thuận theo sẽ chìm, kẻ cưỡi lên mới vươn xa.”",
+        "“Đường ma tuy cô độc, nhưng dưới chân ta không có xiềng xích.”"
+      ];
+
+      /* =========================================================
+         2. STORY NODES (5 Chapters, 20+ richly written branching scenes)
+         ========================================================= */
+      const NODES = {
+        intro_rebirth: {
+          chapter: "Hồi I · Trùng Sinh",
+          location: "Đỉnh Thanh Mao · Kiếp Trước",
+          title: "Tự Bạo Xuân Thu Thiền",
+          scene: "cicada",
+          text: [
+            "<p>Gió tuyết gào thét, nhuốm đặc mùi máu tanh. Hàng trăm cổ sư chính đạo vây kín sườn núi, ánh đao kiếm và quang mang cổ trùng chiếu rực cả bầu trời đêm.</p>",
+            "<div class='dialogue'>“Phương Nguyên! Giao ra Xuân Thu Thiền, chúng ta để ngươi chết toàn thây!”</div>",
+            "<p>Ngươi quỳ một gối trên nền đá vỡ, áo đen rách nát nhưng ánh mắt sâu như đầm nước cổ không hề gợn sóng. Năm trăm năm tung hoành thiên hạ, một tay dựng huyết ma giáo, cuối cùng cũng đến đường cùng.</p>",
+            "<p class='thought'>“Chỉ tiếc... con đường vĩnh sinh còn chưa đi hết. Nếu có kiếp sau, ta nhất định cẩn trọng hơn, tàn nhẫn hơn!”</p>",
+            "<p>Ngươi khẽ cười, búng ngón tay dẫn động <span class='emphasis-red'>Xuân Thu Thiền</span> trong không khiếu. Tiếng ve ngân vang vọng xuyên qua vạn dặm — ánh sáng xé rách thời gian, nuốt chửng tất cả.</p>"
+          ],
+          choices: [
+            { text: "Mở mắt đón nhận ký ức mới", next: "ch1_wake", tag: "Khởi đầu" }
+          ]
+        },
+
+        ch1_wake: {
+          chapter: "Hồi I · Trùng Sinh",
+          location: "Cổ Nguyệt Sơn Trại · Đêm Mưa",
+          title: "Năm Mười Lăm Tuổi",
+          scene: "village",
+          text: [
+            "<p>Tiếng mưa gõ lộp bộp trên khung cửa gỗ. Ngươi giật mình mở mắt — không còn là đỉnh núi đầy máu, mà là căn phòng chật hẹp trong phủ của thúc thúc và thẩm thẩm.</p>",
+            "<p>Đôi bàn tay trước mặt nhỏ bé, trắng trẻo, không hề có sẹo. Đêm trước <b>Lễ Khai Khiếu</b>. Bên vách ván mỏng, giọng thẩm thẩm the thé vang sang bàn tính chuyện chia gia sản cha mẹ ngươi để lại.</p>",
+            "<p class='thought'>“Xuân Thu Thiền thành công rồi! Ta thật sự trở về Thanh Mao Sơn, trở về năm mười lăm tuổi!”</p>",
+            "<div class='renzu'><b>Nhân Tổ Truyện</b> chép rằng: Hy Vọng cổ tuy nhỏ bé, nhưng khi con người rơi vào vực sâu, chính nó là ngọn lửa thắp sáng không khiếu đầu tiên.</div>"
+          ],
+          choices: [
+            {
+              text: "Ngồi xếp bằng kiểm tra không khiếu và sắp xếp kế hoạch 500 năm",
+              next: "ch1_ceremony",
+              effect: { cunning: 8 },
+              tag: "+8 Mưu Lược"
+            },
+            {
+              text: "Lặng lẽ đứng sau cửa nghe trộm mưu tính của thúc thúc & thẩm thẩm",
+              next: "ch1_ceremony",
+              effect: { cunning: 4, demonic: 6, stones: 5 },
+              tag: "+6 Tâm Ma · +5 NT"
+            },
+            {
+              text: "Ra ngoài trấn an đệ đệ Phương Chính để giữ lớp mặt nạ huynh trưởng hiền hòa",
+              next: "ch1_ceremony",
+              effect: { rep: 10, demonic: -5 },
+              tag: "+10 Uy Vọng"
+            }
+          ]
+        },
+
+        ch1_ceremony: {
+          chapter: "Hồi I · Trùng Sinh",
+          location: "Địa Cung Linh Tuyền · Học Đường",
+          title: "Lễ Khai Khiếu",
+          scene: "village",
+          text: [
+            "<p>Dưới lòng đất ẩm lạnh, dòng suối Linh Tuyền lấp lánh ánh bạc. Từng thiếu niên bước qua con suối để đánh thức <b>Không Khiếu</b>. Đứa nào càng đi xa, tư chất càng cao.</p>",
+            "<p><b>Cổ Nguyệt Phương Chính</b> — đệ đệ song sinh của ngươi — bước đi bốn mươi ba bước! Ánh sáng chói lòa bùng lên giữa địa cung!</p>",
+            "<div class='dialogue'>“Giáp Đẳng! Cửu thành tư chất! Cổ Nguyệt Sơn Trại ta rốt cuộc xuất hiện thiên tài Giáp Đẳng rồi!”</div>",
+            "<p>Cả tộc reo hò vang dội. Đến lượt ngươi, đôi chân lạnh lẽo dừng lại ở bước thứ hai mươi bảy. <span class='emphasis-red'>Bính Đẳng — 44% Thanh Đồng Chân Nguyên</span>. Tiếng cười phấn khích chợt tắt ngấm, ánh mắt tộc trưởng Cổ Nguyệt Bác từ nóng rực trở nên lạnh nhạt.</p>"
+          ],
+          choices: [
+            {
+              text: "Mặt không đổi sắc, cúi chào gia lão rồi lặng lẽ lui về góc tối",
+              next: "ch1_aftermath",
+              effect: { cunning: 6, rep: 4 },
+              tag: "+6 Mưu Lược · +4 Uy Vọng"
+            },
+            {
+              text: "Nhìn thẳng vào Phương Chính bằng ánh mắt lạnh băng như người lớn nhìn đứa trẻ",
+              next: "ch1_aftermath",
+              effect: { demonic: 10, cunning: 4 },
+              tag: "+10 Tâm Ma"
+            },
+            {
+              text: "Chủ động mỉm cười chúc mừng đệ đệ, ngầm che giấu toàn bộ dã tâm",
+              next: "ch1_aftermath",
+              effect: { rep: 12, demonic: -4, stones: 8 },
+              tag: "+12 Uy Vọng · +8 NT"
+            }
+          ]
+        },
+
+        ch1_aftermath: {
+          chapter: "Hồi I · Trùng Sinh",
+          location: "Phủ Thúc Thẩm · Cổ Nguyệt Sơn Trại",
+          title: "Trở Mặt Trong Một Đêm",
+          scene: "mountain",
+          text: [
+            "<p>Chỉ sau một buổi chiều, thế thái nhân tình đảo lộn hoàn toàn. Thẩm thẩm lập tức chuyển Phương Chính sang phòng lớn, còn ngươi bị đẩy ra gian nhà kho ẩm mốc phía sau.</p>",
+            "<p>Ngươi vuốt nhẹ thành vách không khiếu 44% nhỏ bé, khóe môi khẽ nhếch. Bọn họ chỉ nhìn thấy tư chất của một đứa trẻ mười lăm tuổi, đâu ngờ trong cơ thể này là con quái vật sống năm trăm năm.</p>",
+            "<p class='thought'>“Tư chất Bính Đẳng thì sao? Trên đỉnh Thanh Mao này có sẵn di tàng của <span class='emphasis-jade'>Hoa Tửu Hành Giả</span> — Tửu Trùng, thậm chí cả Thiên Nguyên Bảo Liên!”</p>",
+            "<p>Đêm đã khuya, ngươi quyết định bước đi đầu tiên để phá cục.</p>"
+          ],
+          choices: [
+            {
+              text: "Nhân đêm mưa lẻn ra sau thác nước tìm thạch động Hoa Tửu Hành Giả",
+              next: "ch2_cave_entry",
+              effect: { demonic: 4 },
+              tag: "Di tàng Hoa Tửu"
+            },
+            {
+              text: "Chờ sáng mai đến Học Đường nhận Nguyệt Quang Cổ và lập uy trước đồng môn",
+              next: "ch2_school",
+              effect: { stones: 10, rep: 4 },
+              tag: "+10 NT · Học Đường"
+            }
+          ]
+        },
+
+        ch2_school: {
+          chapter: "Hồi II · Khai Khiếu Đoạt Cơ",
+          location: "Học Đường Gia Tộc · Thanh Mao",
+          title: "Nguyệt Quang Cổ & Thị Uy",
+          scene: "village",
+          text: [
+            "<p>Sáng hôm sau, Học Đường Gia Lão phát cho mỗi đệ tử một con <b>Nguyệt Quang Cổ</b> Nhất Chuyển làm bổn mệnh cổ cùng túi Nguyên Thạch nhập môn.</p>",
+            "<p>Vừa bước ra sân tập, <b>Cổ Nguyệt Mạc Nhan</b> — cháu của Mạc Trần gia lão — đã dẫn hai tên tùy tùng chặn ngang đường, cười khẩy nhìn ngươi:</p>",
+            "<div class='dialogue'>“Đệ đệ là Giáp Đẳng mà ca ca lại là Bính Đẳng phế vật! Giao túi Nguyên Thạch ra đây, ta cho ngươi đi qua.”</div>"
+          ],
+          choices: [
+            {
+              text: "Không nói một lời, lập tức thúc động Nguyệt Quang Cổ ra tay đánh gục! (Đấu Pháp)",
+              combat: "mock_bully",
+              effect: { demonic: 8 },
+              tag: "Đấu Pháp"
+            },
+            {
+              text: "Dùng lời lẽ khích bác, đẩy Mạc Nhan vào thế vi phạm quy định học đường",
+              next: "ch2_extort",
+              require: { cunning: 40 },
+              effect: { cunning: 8, rep: 10, stones: 15 },
+              tag: "Cần Mưu Lược ≥ 40"
+            },
+            {
+              text: "Giả vờ nhẫn nhịn đưa 5 Nguyên Thạch rồi âm thầm ghi nhớ khuôn mặt hắn",
+              next: "ch2_cave_entry",
+              effect: { stones: -5, cunning: 5, demonic: 5 },
+              tag: "-5 NT · +5 Mưu Lược"
+            }
+          ]
+        },
+
+        ch2_extort: {
+          chapter: "Hồi II · Khai Khiếu Đoạt Cơ",
+          location: "Cổng Học Đường · Thanh Mao",
+          title: "Thu Thuế Đồng Môn",
+          scene: "village",
+          text: [
+            "<p>Cảnh tượng ngoài cổng học đường khiến cả đám đệ tử câm nín. Ngươi đứng khoanh tay, ánh mắt lạnh tanh. Hắn vừa ngã gục dưới chân ngươi — kinh nghiệm chiến đấu năm trăm năm đủ nghiền nát những thiếu niên ngây ngô này.</p>",
+            "<p class='thought'>“Tu luyện đốt tiền như nước. Chỉ dựa vào trợ cấp gia tộc của tư chất Bính Đẳng thì bao giờ mới lên Nhị Chuyển?”</p>",
+            "<p>Ngươi nảy ra một ý tưởng táo bạo: chặn ngay cổng học đường thu “phí bảo kê” của tất cả đồng môn!</p>"
+          ],
+          choices: [
+            {
+              text: "Cưỡng ép đánh ngã từng đứa đòi sạch Nguyên Thạch (+45 NT, +15 Tâm Ma, -10 Uy Vọng)",
+              next: "ch2_cave_entry",
+              effect: { stones: 45, demonic: 15, rep: -10 },
+              tag: "+45 NT · Cực Ma"
+            },
+            {
+              text: "Nói đạo lý “chỉ mượn mỗi người 1 viên”, lách luật gia tộc (+28 NT, +6 Mưu Lược)",
+              next: "ch2_cave_entry",
+              effect: { stones: 28, cunning: 6, rep: 2 },
+              tag: "+28 NT · Mưu Lược"
+            },
+            {
+              text: "Dừng lại đúng lúc, giữ danh tiếng trước mặt gia lão (+12 Uy Vọng)",
+              next: "ch2_cave_entry",
+              effect: { rep: 12, stones: 10 },
+              tag: "+12 Uy Vọng"
+            }
+          ]
+        },
+
+        ch2_cave_entry: {
+          chapter: "Hồi II · Khai Khiếu Đoạt Cơ",
+          location: "Khe Thác Nước · Hậu Sơn",
+          title: "Di Tàng Hoa Tửu Hành Giả",
+          scene: "cave",
+          text: [
+            "<p>Đêm sâu vắng lặng, tiếng thác đổ ầm ào át hết mọi bước chân. Ngươi gạt lớp dây leo rậm rạp sau vách đá — đúng như ký ức kiếp trước, một khe nứt tối om hiện ra!</p>",
+            "<p>Bên trong tỏa mùi rượu cũ ngai ngái hòa lẫn hàn khí. Xung quanh vách đá còn sót lại những sợi tơ cổ trùng phát sáng yếu ớt — dấu hiệu của bẫy rập <b>Hoa Tửu Hành Giả</b> để lại trước khi chết.</p>"
+          ],
+          choices: [
+            {
+              text: "Dựa vào ký ức kiếp trước, ném đá nhỏ phá cơ quan rồi tiến sâu",
+              next: "ch2_wine_gu",
+              effect: { cunning: 6 },
+              tag: "An toàn · +6 Mưu Lược"
+            },
+            {
+              text: "Không ngại bị thương nhẹ, lao thẳng qua bẫy để tiết kiệm thời gian",
+              next: "ch2_wine_gu",
+              effect: { hp: -18, stones: 20, demonic: 4 },
+              tag: "-18 HP · +20 NT"
+            }
+          ]
+        },
+
+        ch2_wine_gu: {
+          chapter: "Hồi II · Khai Khiếu Đoạt Cơ",
+          location: "Thạch Động Bí Mật · Hậu Sơn",
+          title: "Tửu Trùng & Ảnh Bích Cổ Nguyệt",
+          scene: "cave",
+          text: [
+            "<p>Giữa thạch động là bộ xương khô mặc áo gấm của <span class='emphasis-jade'>Hoa Tửu Hành Giả</span> — vị ma đầu Ngũ Chuyển từng đại náo Cổ Nguyệt Sơn Trại trăm năm trước! Trước mặt ngươi, một con sâu mập mạp trắng bóng đang say sưa hút rượu: <b>Tửu Trùng</b>!</p>",
+            "<p>Trên vách đá còn khắc hình ảnh Tứ Đại Tộc Trưởng năm xưa quỳ gối cầu xin tha mạng rồi lén đánh lén sau lưng. Sự đạo mạo của Chính Đạo bị lột trần không sót một mảnh.</p>",
+            "<p class='thought'>“Nếu ta dùng <span class='emphasis-jade'>Tửu Trùng</span> tinh luyện Thanh Đồng Chân Nguyên lên một tiểu cảnh giới, nhược điểm tư chất Bính Đẳng sẽ được bù đắp đáng kể!”</p>"
+          ],
+          choices: [
+            {
+              text: "Thu phục Tửu Trùng và ghi chép ảnh bích (Mở khóa di tàng Hoa Tửu)",
+              next: "ch2_brother_confront",
+              effect: { gu: "tuu_trung", flag: "hoa_tuu_secret", cunning: 8, realmUp: true },
+              tag: "Nhận: Tửu Trùng · Đột phá"
+            },
+            {
+              text: "Dùng nhãn lực tìm kiếm hốc đá ẩn phía sau xương khô để đoạt Thiên Nguyên Bảo Liên!",
+              next: "ch2_brother_confront",
+              require: { cunning: 45 },
+              effect: { gu: "tuu_trung", gu2: "thien_nguyen_bao_lien", flag: "hoa_tuu_secret", cunning: 10, realmUp: true },
+              tag: "Cần Mưu Lược ≥ 45 · Kỳ Cổ!"
+            },
+            {
+              text: "Nhận Tửu Trùng rồi cưỡng ép dò tìm hốc đá ẩn (mất 28 HP vì độc khí)",
+              next: "ch2_brother_confront",
+              effect: { gu: "tuu_trung", gu2: "thien_nguyen_bao_lien", hp: -28, flag: "hoa_tuu_secret", realmUp: true },
+              tag: "-28 HP · Bảo Liên + Tửu Trùng"
+            }
+          ]
+        },
+
+        ch2_brother_confront: {
+          chapter: "Hồi II · Khai Khiếu Đoạt Cơ",
+          location: "Lôi Đài Khảo Hạch · Học Đường",
+          title: "Trận Chiến Huynh Đệ",
+          scene: "village",
+          text: [
+            "<p>Kỳ khảo hạch cuối năm đã tới. Tộc trưởng Cổ Nguyệt Bác đích thân dồn tài nguyên bồi dưỡng <b>Phương Chính</b> lên Nhất Chuyển Đỉnh Phong. Dưới ánh mắt của toàn tộc, Phương Chính bước lên lôi đài, chỉ thẳng tay về phía ngươi:</p>",
+            "<div class='dialogue'>“Ca ca! Hôm nay trước mặt tộc trưởng, đệ muốn cho huynh thấy — không phải lúc nào huynh cũng ở trên đầu đệ!”</div>",
+            "<p>Đứa trẻ luôn núp dưới bóng ngươi nay mang đầy ánh hào quang Giáp Đẳng. Đã đến lúc quyết định cách ngươi đối đãi với quân cờ mang chung dòng máu này.</p>"
+          ],
+          choices: [
+            {
+              text: "Lên đài nghênh chiến, dùng thực lực nghiền nát tự tin của Phương Chính! (Đấu Pháp)",
+              combat: "fang_zheng",
+              effect: { demonic: 6 },
+              tag: "Đấu Pháp"
+            },
+            {
+              text: "Cố tình thua nhẹ trong ba chiêu để giấu kín Tửu Trùng và thực lực",
+              next: "ch2_breakthrough",
+              effect: { rep: -8, cunning: 10, stones: 15 },
+              tag: "+10 Mưu Lược · Ẩn nhẫn"
+            },
+            {
+              text: "Buông lời cay nghiệt vạch trần sự ấu trĩ của hắn trước mặt tộc trưởng",
+              next: "ch2_breakthrough",
+              effect: { demonic: 12, rep: -4, cunning: 6 },
+              tag: "+12 Tâm Ma · Phá đạo tâm"
+            }
+          ]
+        },
+
+        ch2_breakthrough: {
+          chapter: "Hồi II · Khai Khiếu Đoạt Cơ",
+          location: "Học Đường Đêm · Không Khiếu Rực Sáng",
+          title: "Đột Phá Nhị Chuyển",
+          scene: "mountain",
+          text: [
+            "<p>Mùa xuân đến trên Thanh Mao Sơn. Từng viên Nguyên Thạch tan thành dòng linh khí ấm áp, <b>Tửu Trùng</b> quay tròn trong không khiếu, chắt lọc Thanh Đồng chân nguyên trở nên đặc quánh rồi hóa thành <span class='emphasis-red'>Xích Thiết Chân Nguyên</span>!</p>",
+            "<p>Rắc! Bức tường vô hình vỡ tung. Ngươi chính thức bước chân vào hàng ngũ <b>Nhị Chuyển Cổ Sư</b> — vượt xa tốc độ mà bất kỳ ai ở Cổ Nguyệt Sơn Trại dám nghĩ tới đối với một kẻ Bính Đẳng!</p>",
+            "<p class='thought'>“Tiếng chuông từ chân núi vang lên... Thương đội Cổ Phú đã tới rồi. Đã đến lúc thu thập cổ trùng hợp luyện và chuẩn bị cho đại họa Sói Triều.”</p>"
+          ],
+          effectOnEnter: { setRealm: 2, stones: 25, healFull: true },
+          choices: [
+            { text: "Xuống chợ đen giao dịch với Thương đội Cổ Phú", next: "ch3_caravan", tag: "Hồi III · Thương Đội" },
+            { text: "Vào rừng Thanh Mao săn thú dã cổ rèn luyện thực chiến", next: "ch3_hunt", tag: "Hồi III · Săn Bắn" }
+          ]
+        },
+
+        ch3_caravan: {
+          chapter: "Hồi III · Phong Ba Sơn Trại",
+          location: "Quảng Trường Chân Núi · Chợ Cổ",
+          title: "Đổ Thạch & Cửu Diệp Sinh Cơ",
+          scene: "village",
+          text: [
+            "<p>Thương đội khổng lồ của <span class='emphasis-jade'>Cổ Phú</span> dựng lều kéo dài cả dặm dưới chân núi. Mùi thảo dược, tiếng rao bán cổ thạch và tiếng thở dài của kẻ thua bạc vang dội khắp nơi.</p>",
+            "<p>Với kinh nghiệm 500 năm, ánh mắt ngươi lập tức lướt qua sạp đổ thạch ở góc khuất: có một khối đá tím sẫm ẩn chứa <b>Địa Thính Nhục Nhĩ Thảo</b>, và một tiệm thuốc nhỏ đang rao bán <b>Cửu Diệp Sinh Cơ Thảo</b>.</p>"
+          ],
+          choices: [
+            {
+              text: "Chi 25 NT mua khối đá tím — mở ra Địa Thính Nhục Nhĩ Thảo (Trinh Sát)",
+              next: "ch3_elder_plot",
+              require: { stones: 25 },
+              effect: { stones: -25, gu: "thao_nhan", cunning: 10 },
+              tag: "-25 NT · Nhục Nhĩ Thảo"
+            },
+            {
+              text: "Chi 30 NT mua Cửu Diệp Sinh Cơ Thảo (Hồi 56 HP trong Đấu Pháp)",
+              next: "ch3_elder_plot",
+              require: { stones: 30 },
+              effect: { stones: -30, gu: "cuu_diep_sinh_co", cunning: 4 },
+              tag: "-30 NT · Trị Liệu Cổ"
+            },
+            {
+              text: "Bán lén tin tức mật đạo & cổ trùng dã ngoại cho gián điệp thương đội (+65 NT)",
+              next: "ch3_elder_plot",
+              effect: { stones: 65, demonic: 12, rep: -8 },
+              tag: "+65 NT · +12 Tâm Ma"
+            },
+            {
+              text: "Vào rừng Thanh Mao săn cổ trùng thay vì tốn tiền tại chợ",
+              next: "ch3_hunt",
+              tag: "Sang Rừng Thanh Mao"
+            }
+          ]
+        },
+
+        ch3_hunt: {
+          chapter: "Hồi III · Phong Ba Sơn Trại",
+          location: "Rừng Sâu Thanh Mao · Sương Mù",
+          title: "Bóng Trắng Giữa Rừng Tuyết",
+          scene: "ice",
+          text: [
+            "<p>Gió lạnh thổi rít qua rừng thông già. Phía trước vang lên tiếng giao chiến dữ dội — tiểu đội <b>Hùng Lực</b> đang bị một con Dã Trư Vương truy kích.</p>",
+            "<p>Bỗng nhiên, không khí đóng băng tức thì! Một thiếu niên mặc bạch y tuyệt đẹp xuất hiện trên ngọn cây, vung tay chém xuống một lưỡi băng nhận chói lòa. <span class='emphasis-jade'>Bạch Ngưng Băng</span> — thiên tài đệ nhất của Bạch Gia Trại!</p>",
+            "<p>Trong khoảnh khắc hỗn loạn đó, một con <b>Bạch Thỉ Cổ</b> hoảng sợ lao về phía bụi cỏ nơi ngươi ẩn thân.</p>"
+          ],
+          choices: [
+            {
+              text: "Âm thầm thu phục Bạch Thỉ Cổ và nhặt chiến lợi phẩm rồi rút lui (Lão lục!)",
+              next: "ch3_elder_plot",
+              effect: { gu: "bach_thi", stones: 25, cunning: 8 },
+              tag: "Nhận: Bạch Thỉ Cổ + 25 NT"
+            },
+            {
+              text: "Bước ra chào hỏi thăm dò khí tức Bắc Minh Băng Phách của Bạch Ngưng Băng",
+              next: "ch3_elder_plot",
+              effect: { flag: "met_bnb_early", cunning: 10, rep: 5, gu: "bach_thi" },
+              tag: "+Quan hệ Bạch Ngưng Băng"
+            },
+            {
+              text: "Đánh lén người bị thương của Hùng Gia Trại đoạt sạch Nguyên Thạch!",
+              next: "ch3_elder_plot",
+              effect: { stones: 55, demonic: 18, rep: -12, gu: "bach_thi" },
+              tag: "+55 NT · +18 Tâm Ma"
+            }
+          ]
+        },
+
+        ch3_elder_plot: {
+          chapter: "Hồi III · Phong Ba Sơn Trại",
+          location: "Nghị Sự Đường · Đêm Trăng Máu",
+          title: "Ánh Mắt Nghi Ngờ & Bí Mật Đáy Núi",
+          scene: "blood",
+          text: [
+            "<p>Tốc độ tu luyện thần tốc của ngươi rốt cuộc đã khiến Cổ Nguyệt Bác và <b>Cổ Nguyệt Xích Luyện</b> để mắt. Đêm nay, ánh trăng trên Thanh Mao Sơn bỗng nhuốm một viền đỏ nhợt nhạt bất thường.</p>",
+            "<p>Ngươi áp mình bên mái ngói Nghị Sự Đường, nghe thấy giọng tộc trưởng trầm trọng nhắc đến ba chữ: <span class='emphasis-red'>“Sói Triều sắp tới... và Huyết Hồ dưới đáy núi đang cựa mình!”</span></p>",
+            "<p>Phía xa, một bóng đen lặng lẽ tuần tra qua hành lang, tay cầm lệnh bài.</p>"
+          ],
+          choices: [
+            {
+              text: "Dùng Địa Thính Nhục Nhĩ Thảo nghe trọn bí mật Cổ Nguyệt Nhất Đại!",
+              next: "ch3_refinement_calm",
+              require: { gu: "thao_nhan" },
+              effect: { flag: "know_blood_sea", cunning: 18, stones: 20 },
+              tag: "Cần: Nhục Nhĩ Thảo · Bí Mật!"
+            },
+            {
+              text: "Ám sát gã gác đêm cướp cổ trùng Ám Độ và xóa sạch dấu vết",
+              next: "ch3_refinement_calm",
+              effect: { gu: "am_do", demonic: 18, hp: -12, stones: 25 },
+              tag: "+Ám Độ Cổ · +18 Tâm Ma"
+            },
+            {
+              text: "Khéo léo tạo chứng cứ giả hướng mũi nhọn nghi ngờ về phía Cổ Nguyệt Xích Thành",
+              next: "ch3_refinement_calm",
+              effect: { cunning: 12, rep: 8, stones: 15 },
+              tag: "+12 Mưu Lược · +8 Uy Vọng"
+            }
+          ]
+        },
+
+        ch3_refinement_calm: {
+          chapter: "Hồi III · Phong Ba Sơn Trại",
+          location: "Mật Thất Tu Luyện · Đêm Trước Đại Nạn",
+          title: "Cơn Bão Sắp ẬP Xuống",
+          scene: "blood",
+          text: [
+            "<p>Không khí toàn Thanh Mao Sơn đặc quánh mùi sát phạt. Đây là đêm yên tĩnh cuối cùng trước khi hàng vạn con <b>Cuồng Điện Lang</b> xé nát cổng trại.</p>",
+            "<p class='thought'>“Trước khi Sói Triều ập đến, ta nên kiểm tra lại <b>Hợp Luyện Cổ Trùng</b> trong mục <b>Hợp Luyện</b> để thăng cấp Nguyệt Quang Cổ, Tửu Trùng hoặc Bạch Thỉ Cổ!”</p>",
+            "<p>Ngươi hít sâu một hơi, điều chỉnh trạng thái hoàn mỹ nhất, chờ tiếng còi báo động vang rền.</p>"
+          ],
+          effectOnEnter: { healFull: true },
+          choices: [
+            { text: "Mở xưởng Hợp Luyện chuẩn bị vũ khí trước trận chiến", openRefine: true, tag: "Hợp Luyện Cổ" },
+            { text: "Tiến thẳng vào Hồi IV: Sói Triều Cuồng Điện Lang!", next: "ch4_wolf_tide", tag: "Bắt đầu Sói Triều" }
+          ]
+        },
+
+        ch4_wolf_tide: {
+          chapter: "Hồi IV · Sói Triều & Huyết Nguyệt",
+          location: "Cổ Nguyệt Sơn Trại · Bức Tường Lửa Máu",
+          title: "Sói Triều ẬP Tới",
+          scene: "blood",
+          text: [
+            "<p>Uuuu—! Tiếng còi đồng xé toạc màn đêm. Từ khắp sườn núi, hàng ngàn cặp mắt xanh rực của <b>Cuồng Điện Lang</b> nối thành dòng thác cuồn cuộn lao về phía sơn trại!</p>",
+            "<p>Máu tươi văng đầy tường thành. Gia lão ngã xuống, đệ tử gào khóc hỗn loạn. Trong cơn điên loạn đó, tiếng gầm kinh thiên của <b>Cuồng Điện Lang Vương</b> vang vọng ở cánh rừng phía bắc!</p>"
+          ],
+          choices: [
+            {
+              text: "Xông thẳng ra cánh rừng chặn đánh Cuồng Điện Lang Vương! (Đấu Pháp)",
+              combat: "wolf_king",
+              effect: { rep: 12 },
+              tag: "Đấu Pháp Boss"
+            },
+            {
+              text: "Lợi dụng lúc hỗn loạn đột nhập kho tàng gia tộc vơ vét sạch Nguyên Thạch!",
+              next: "ch4_tie_xue_leng",
+              effect: { stones: 85, demonic: 18, rep: -15, gu: "hac_thi" },
+              tag: "+85 NT · +Hắc Thỉ Cổ"
+            },
+            {
+              text: "Thủ vững cổng Bắc, liên hợp gia lão đẩy lui đợt sói đầu tiên",
+              next: "ch4_tie_xue_leng",
+              effect: { rep: 22, stones: 35, hp: -22, cunning: 8 },
+              tag: "+22 Uy Vọng · +35 NT"
+            }
+          ]
+        },
+
+        ch4_tie_xue_leng: {
+          chapter: "Hồi IV · Sói Triều & Huyết Nguyệt",
+          location: "Quảng Trường Gia Tộc · Trời Đầy Tro Bụi",
+          title: "Thần Bộ Thiết Huyết Lãnh",
+          scene: "village",
+          text: [
+            "<p>Sói triều tạm lùi, nhưng mùi sát khí còn nặng nề hơn trước. Một cỗ xe ngựa đen uy nghiêm tiến vào sơn trại — Thần bộ nổi danh Nam Cương <span class='emphasis-jade'>Thiết Huyết Lãnh</span> (Ngũ Chuyển) cùng con gái <b>Thiết Nhược Nam</b> đã đích thân tới điều tra vụ án mất tích Cổ Gia!</p>",
+            "<p>Chẳng đợi ai lên tiếng, ánh mắt sắc bén như chim ưng của thiếu nữ Thiết Nhược Nam đã quét qua đám đông và dừng lại đúng trên gương mặt lạnh lẽo của ngươi:</p>",
+            "<div class='dialogue'>“Cổ Nguyệt Phương Nguyên... vì sao mỗi lần có án mạng, ngươi đều đứng ở nơi thuận lợi nhất?”</div>",
+            "<p class='thought'>“Con ranh thông minh thật. Không khí trong trại đã sắp nổ tung rồi — ta đã chạm ngưỡng Tam Chuyển!”</p>"
+          ],
+          effectOnEnter: { setRealm: 3, stones: 25, healFull: true },
+          choices: [
+            {
+              text: "Bình tĩnh phản biện, dẫn câu chuyện sang bí mật Hoa Tửu Hành Giả và tổ tiên Cổ Nguyệt!",
+              next: "ch4_bai_ning_bing",
+              require: { cunning: 55 },
+              effect: { cunning: 14, rep: 10 },
+              tag: "Cần Mưu Lược ≥ 55"
+            },
+            {
+              text: "Tỏ ra yếu thế đau thương vì tộc nhân hy sinh, đẩy áp lực sang Phương Chính",
+              next: "ch4_bai_ning_bing",
+              effect: { demonic: 8, cunning: 6, rep: 6 },
+              tag: "+8 Tâm Ma · +6 Uy Vọng"
+            },
+            {
+              text: "Không tranh cãi, nhân đêm sương tuyết rút thẳng vào rừng sâu hội ngộ Bạch Ngưng Băng",
+              next: "ch4_bai_ning_bing",
+              effect: { demonic: 4, stones: 15 },
+              tag: "Rút vào rừng tuyết"
+            }
+          ]
+        },
+
+        ch4_bai_ning_bing: {
+          chapter: "Hồi IV · Sói Triều & Huyết Nguyệt",
+          location: "Rừng Tuyết Thanh Mao · Băng Hàn",
+          title: "Bắc Minh Băng Phách",
+          scene: "ice",
+          text: [
+            "<p>Nhiệt độ đột ngột tụt xuống dưới âm độ. Từng bông tuyết lơ lửng giữa không trung rồi vỡ thành lưỡi dao. <b>Bạch Ngưng Băng</b> đứng chắn trước ngươi, khóe mắt xanh biếc tràn đầy sự hưng phấn điên cuồng:</p>",
+            "<div class='dialogue'>“Sinh mệnh của ta sắp cạn rồi, Phương Nguyên! Trước khi tự bạo đóng băng cả ngọn núi này, ta muốn đánh một trận thống khoái nhất với kẻ có đôi mắt đáng sợ như ngươi!”</div>",
+            "<p>Cái chết đang tỏa ra từ chính thân thể hoàn mỹ ấy — một trong <b>Thập Đại Tuyệt Thể: Bắc Minh Băng Phách Thể</b>!</p>"
+          ],
+          choices: [
+            {
+              text: "Nghênh chiến Bạch Ngưng Băng! Khuất phục thiên tài đệ nhất! (Đấu Pháp)",
+              combat: "bai_ning_bing",
+              effect: { cunning: 6 },
+              tag: "Đấu Pháp"
+            },
+            {
+              text: "Đàm phán: “Ngươi không muốn chết sao? Ta có cách cứu ngươi khỏi Tuyệt Thể!”",
+              next: "ch4_blood_sea",
+              require: { cunning: 60 },
+              effect: { flag: "bnb_ally", cunning: 12, gu: "bang_co" },
+              tag: "Cần Mưu Lược ≥ 60 · Minh Ước!"
+            },
+            {
+              text: "Thúc động Ám Độ Cổ / khói độc rút lui khỏi rừng tuyết",
+              next: "ch4_blood_sea",
+              effect: { hp: -20, cunning: 4 },
+              tag: "-20 HP · Bảo toàn lực"
+            }
+          ]
+        },
+
+        ch4_blood_sea_saved: {
+          chapter: "Hồi IV · Sói Triều & Huyết Nguyệt",
+          location: "Vực Băng · Thanh Mao Sơn",
+          title: "Minh Ước Trong Bão Tuyết",
+          scene: "ice",
+          text: [
+            "<p>Băng nhận dừng lại cách cổ họng ngươi chưa đầy một tấc. Bạch Ngưng Băng bật cười khanh khách, thu lại sát khí:</p>",
+            "<div class='dialogue'>“Thú vị thật! Ngươi sắp thua nhưng ánh mắt vẫn bình tĩnh như đá. Lòng đất dưới kia vừa mở ra rồi — cùng ta xuống xem đại kịch này đi!”</div>",
+            "<p>Hai người cùng hướng mắt xuống khe nứt khổng lồ vừa rách toạc dưới đáy Cổ Nguyệt Sơn Trại — một biển máu cuộn trào đang nuốt chửng mọi thứ.</p>"
+          ],
+          effectOnEnter: { hp: 80, flag: "bnb_ally" },
+          choices: [
+            { text: "Tiến vào Huyết Hải đáy núi", next: "ch4_blood_sea", tag: "Sang Huyết Hải" }
+          ]
+        },
+
+        ch4_blood_sea: {
+          chapter: "Hồi IV · Sói Triều & Huyết Nguyệt",
+          location: "Huyết Hải Đáy Núi · Thanh Mao Sơn",
+          title: "Cổ Nguyệt Nhất Đại Thức Tỉnh!",
+          scene: "blood",
+          text: [
+            "<p>Mặt đất rung chuyển dữ dội! Toàn bộ quảng trường Cổ Nguyệt Sơn Trại sụp xuống, lộ ra một <span class='emphasis-red'>Huyết Hồ khổng lồ</span> sôi sục mùi tanh nồng!</p>",
+            "<p>Giữa biển máu, một thân hình khô héo dài tóc đỏ rực bay vút lên trời — <span class='emphasis-red'>Cổ Nguyệt Nhất Đại</span>, lão tổ khai sơn nghìn năm trước nay đã hóa thành Ngũ Chuyển Huyết Thi! Tiếng cười khản đặc vọng khắp núi rừng:</p>",
+            "<div class='dialogue'>“Con cháu Cổ Nguyệt! Máu của các ngươi chính là thuốc dẫn để lão tổ ta luyện thành <b>Huyết Khiếu Cổ</b>, bước lên Giáp Đẳng đỉnh phong!”</div>",
+            "<p>Thiết Huyết Lãnh gầm lên lao vào liều chết kìm hãm lão quái, máu nhuộm đỏ áo quan phục! Phương Chính quỳ giữa vũng máu tuyệt vọng gào khóc. Thời khắc định đoạt toàn bộ Thanh Mao Sơn đã đến!</p>"
+          ],
+          effectOnEnter: { healFull: true },
+          choices: [
+            { text: "Bước vào Hồi V: Tế Luyện Huyết Nguyệt!", next: "ch5_final_choice", tag: "Hồi V · Cao Trào" }
+          ]
+        },
+
+        ch5_final_choice: {
+          chapter: "Hồi V · Tế Luyện Huyết Nguyệt",
+          location: "Trận Nhãn Huyết Hải · Trận Chiến Cuối",
+          title: "Sinh Tử Tại Nhất Niệm",
+          scene: "blood",
+          text: [
+            "<p>Huyết Hải cuộn trào, trời đất đổi màu. Thiết Huyết Lãnh đã bị trọng thương hộc máu nhưng vẫn khóa chặt lấy trận pháp. Bạch Ngưng Băng đứng bên mép đá, hàn khí quanh thân bắt đầu mất kiểm soát — bất cứ lúc nào cũng có thể bộc phát thành cơn bão băng hủy diệt cả ngọn núi.</p>",
+            "<p>Trong tay ngươi nắm chặt toàn bộ cổ trùng đã tôi luyện qua bao máu lửa. Phía trước là <span class='emphasis-red'>Huyết Khiếu Cổ</span> Tứ Chuyển đang chớp sáng trong lòng ngực Cổ Nguyệt Nhất Đại — chìa khóa biến tư chất Bính Đẳng của ngươi thành <b>Giáp Đẳng 90%</b>!</p>",
+            "<p class='thought'>“Toàn cục đã rõ. Chỉ một bước này thôi — ta sẽ chọn con đường nào?”</p>"
+          ],
+          choices: [
+            {
+              text: "Xông thẳng vào chém giết Cổ Nguyệt Nhất Đại, cướp Huyết Khiếu Cổ! (Đấu Pháp Cuối)",
+              combat: "first_gen",
+              tag: "Boss Cuối · Ma Đạo"
+            },
+            {
+              text: "Dẫn động Huyết Trận, hy sinh máu cả sơn trại cưỡng đoạt Huyết Khiếu Cổ rồi phá vây!",
+              next: "ch6_leave_qingmao",
+              require: { demonic: 60 },
+              effect: { gu: "huyet_khieu", setRealm: 4, aptitude: "Giáp Đẳng (90%)", demonic: 15, rep: -20, flag: "blood_sea_wanted" },
+              tag: "Cần Tâm Ma ≥ 60 · Tiếp Tục"
+            },
+            {
+              text: "Hiệp đồng cùng Thiết Nhược Nam bảo vệ tàn quân tộc nhân, rồi mượn cớ du lịch rời núi",
+              next: "ch6_leave_qingmao",
+              require: { rep: 45 },
+              effect: { rep: 18, stones: 80, cunning: 10, flag: "hypocrite_hero" },
+              tag: "Cần Uy Vọng ≥ 45 · Tiếp Tục"
+            },
+            {
+              text: "Mặc kệ ba bên lưỡng bại câu thương, lặng lẽ rút lui xuôi nam rời Thanh Mao Sơn",
+              next: "ch6_leave_qingmao",
+              effect: { stones: 60, cunning: 8, flag: "stealth_escape" },
+              tag: "Ẩn thế · Tiếp Tục"
+            }
+          ]
+        },
+
+        ch5_post_boss: {
+          chapter: "Hồi V · Tế Luyện Huyết Nguyệt",
+          location: "Đỉnh Băng Phong · Thanh Mao Sơn",
+          title: "Phá Vây Thoát Khỏi Núi Tuyết",
+          scene: "ice",
+          text: [
+            "<p>Cổ Nguyệt Nhất Đại gào lên thảm thiết rồi nổ tan thành biển tro đỏ! Trên tay ngươi, <span class='emphasis-red'>Huyết Khiếu Cổ</span> tỏa ra hào quang mê hoặc — ngươi lập tức luyện hóa, đẩy tư chất không khiếu bùng nổ lên <b>Giáp Đẳng 90%</b>!</p>",
+            "<p>Nhưng ngay giây tiếp theo, <span class='emphasis-jade'>Bắc Minh Băng Phách Thể</span> của Bạch Ngưng Băng hoàn toàn mất khống chế! Vạn dặm Thanh Mao Sơn trong chớp mắt bị băng trắng nuốt chửng!</p>",
+            "<div class='dialogue'>“Phương Nguyên! Cứu ta... hoặc chết chung ở đây đi!”</div>",
+            "<p>Hàn băng áp sát tới trước mặt ngươi. Thời khắc quyết định cách bước ra thế giới bên ngoài.</p>"
+          ],
+          effectOnEnter: { setRealm: 4, aptitude: "Giáp Đẳng (90%)" },
+          choices: [
+            {
+              text: "Lấy ra Âm Dương Chuyển Thân Cổ, cứu Bạch Ngưng Băng (hóa nữ nhi!) và cùng xuôi nam",
+              next: "ch6_leave_qingmao",
+              effect: { flag: "bnb_ally", cunning: 10, stones: 40 },
+              tag: "Đồng hành Bạch Ngưng Băng"
+            },
+            {
+              text: "Ra tay lạnh lùng đoạt mạng Bạch Ngưng Băng, thu Băng Cốt Cổ rồi một mình rời núi!",
+              next: "ch6_leave_qingmao",
+              effect: { gu: "bang_co", demonic: 20, stones: 70, flag: "bnb_betrayed" },
+              tag: "Độc hành · +20 Tâm Ma"
+            }
+          ]
+        },
+
+        ch6_leave_qingmao: {
+          chapter: "Hồi VI · Bạch Cốt Sơn & Thương Thành",
+          location: "Đường Mòn Nam Cương · Rời Khỏi Thanh Mao",
+          title: "Thế Giới Rộng Lớn Phía Trước",
+          scene: "mountain",
+          text: [
+            "<p>Thanh Mao Sơn nghìn năm đã chìm vào tro tàn và băng tuyết, nhưng hành trình của ngươi mới chỉ bắt đầu. Mục tiêu kế tiếp nằm sâu trong trí nhớ kiếp trước: <span class='emphasis-jade'>Bạch Cốt Sơn</span> và tòa thành phồn hoa bậc nhất Nam Cương — <b>Thương Gia Thành</b>!</p>",
+            "<p>Dọc đường xuyên rừng núi, khí tức âm hàn của một di tàng Tam Chuyển bỗng tỏa ra từ khe núi xương trắng phía trước.</p>",
+            "<p class='thought'>“Truyền thừa Khôi Cốt Đạo Nhân! Nếu lấy được <b>Cốt Nhục Đoàn Viên Cổ</b>, thực lực của ta sẽ tăng vọt.”</p>"
+          ],
+          effectOnEnter: { healFull: true },
+          choices: [
+            {
+              text: "Xông thẳng vào Bạch Cốt Động chinh phục Bạch Cốt Quân Vương! (Đấu Pháp)",
+              combat: "bai_cot_tu",
+              tag: "Đấu Pháp Boss"
+            },
+            {
+              text: "Dùng mưu kế đánh lạc hướng hung thú, lặng lẽ lấy Cốt Nhục Đoàn Viên Cổ rồi rút",
+              next: "ch6_shang_caravan",
+              require: { cunning: 65 },
+              effect: { gu: "cot_nhuc_doan_vien", stones: 55, cunning: 8 },
+              tag: "Cần Mưu Lược ≥ 65"
+            },
+            {
+              text: "Bỏ qua xương trắng, đi thẳng xuống sườn núi đón đầu thương đội Thương Gia",
+              next: "ch6_shang_caravan",
+              effect: { stones: 40 },
+              tag: "Tiết kiệm thể lực"
+            }
+          ]
+        },
+
+        ch6_shang_caravan: {
+          chapter: "Hồi VI · Bạch Cốt Sơn & Thương Thành",
+          location: "Hẻm Núi Cổ · Thương Đội Thương Gia",
+          title: "Gặp Gỡ Thương Tâm Từ",
+          scene: "village",
+          text: [
+            "<p>Dưới chân Bạch Cốt Sơn, một thương đội mang cờ hiệu Thương Gia đang bị sơn tặc vây hãm. Giữa xe ngựa vỡ nát, thiếu nữ mặc áo lụa xanh nhạt tên <span class='emphasis-jade'>Thương Tâm Từ</span> (con gái ngoài giá thú của tộc trưởng Thương Yến Phi) đang cắn môi kiên cường bảo vệ gia bộc.</p>",
+            "<p class='thought'>“Thương Tâm Từ... kiếp trước nàng ta trở thành tộc trưởng Thương Gia Thành nhân hậu hiếm có. Giúp nàng ta một tay, ta sẽ có <b>Tử Kinh Lệnh Bài</b> đường hoàng tiến vào Thương Thành và Diễn Võ Trường!”</p>"
+          ],
+          choices: [
+            {
+              text: "Ra tay quét sạch sơn tặc, hộ tống Thương Tâm Từ về Thương Gia Thành lấy Tử Kinh Lệnh Bài",
+              next: "ch6_shang_city",
+              effect: { rep: 18, stones: 80, cunning: 8, flag: "shang_vip" },
+              tag: "+18 Uy Vọng · +80 NT"
+            },
+            {
+              text: "Đuổi sơn tặc xong quay sang tống tiền sạch Nguyên Thạch rồi mới thả đi",
+              next: "ch6_shang_city",
+              effect: { stones: 140, demonic: 14, rep: -10 },
+              tag: "+140 NT · +14 Tâm Ma"
+            }
+          ]
+        },
+
+        ch6_shang_city: {
+          chapter: "Hồi VI · Bạch Cốt Sơn & Thương Thành",
+          location: "Diễn Võ Trường · Thương Gia Thành",
+          title: "Lực Đạo Hoành Hành",
+          scene: "village",
+          text: [
+            "<p>Thương Gia Thành sầm uất gấp trăm lần Thanh Mao Sơn. Tại <b>Diễn Võ Trường</b> rực lửa, ngươi liên tiếp đánh bại hàng chục cổ sư, đổi lấy <span class='emphasis-jade'>Khổ Lực Cổ</span> Tứ Chuyển và mở rộng xưởng Hợp Luyện.</p>",
+            "<p>Trên lôi đài tối cao, cường giả Tứ Chuyển Đỉnh Phong <span class='emphasis-red'>Cự Khai Bi</span> bước ra, ánh mắt chiến ý bùng cháy — kẻ thắng sẽ đoạt lấy <b>Toàn Lực Dĩ Phó Cổ</b> và danh tiếng chấn động Nam Cương!</p>"
+          ],
+          effectOnEnter: { gu: "kho_luc", healFull: true },
+          choices: [
+            {
+              text: "Mở Hợp Luyện nâng cấp cổ trùng trước khi lên lôi đài",
+              openRefine: true,
+              tag: "Hợp Luyện Cổ"
+            },
+            {
+              text: "Nghênh chiến Cự Khai Bi trên Diễn Võ Trường! (Đấu Pháp)",
+              combat: "ju_kai_bi",
+              tag: "Đấu Pháp Tứ Chuyển"
+            },
+            {
+              text: "Mua sắm tài nguyên rồi rời Thương Gia Thành tiến thẳng về Tam Vương Sơn",
+              next: "ch7_three_kings",
+              effect: { stones: 60, cunning: 6 },
+              tag: "Sang Hồi VII · Tam Vương"
+            }
+          ]
+        },
+
+        ch7_three_kings: {
+          chapter: "Hồi VII · Tam Vương Sơn & Định Tiên Du",
+          location: "Núi Tam Vương · Phúc Địa Sụp Đổ",
+          title: "Trăm Nhà Tranh Bá",
+          scene: "blood",
+          text: [
+            "<p>Ba cột sáng khổng lồ xé toạc bầu trời Nam Cương — <b>Tam Vương Truyền Thừa</b> (di tàng của Tam Ma Vương Ngũ Chuyển) chính thức mở ra! Hàng trăm cổ sư chính ma đổ xô vào trận địa.</p>",
+            "<p>Nhưng ngay tại cửa truyền thừa, tiếng xích sắt leng keng vang lên! <span class='emphasis-red'>Thiết Nhược Nam</span> dẫn theo Tứ Lão Thiết Gia đã giăng sẵn thiên la địa võng, ánh mắt căm hờn khóa chặt lấy ngươi:</p>",
+            "<div class='dialogue'>“Cổ Nguyệt Phương Nguyên! Món nợ máu ở Thanh Mao Sơn, hôm nay tại Tam Vương Sơn phải trả bằng mạng!”</div>"
+          ],
+          effectOnEnter: { setRealm: 4, healFull: true },
+          choices: [
+            {
+              text: "Phóng thích Lực Đạo & Huyết Đạo, chính diện nghiền nát Thiết Nhược Nam & Tứ Lão! (Đấu Pháp)",
+              combat: "tie_ruo_nan",
+              tag: "Đấu Pháp Chính Đạo"
+            },
+            {
+              text: "Dẫn dụ Thiết Gia đụng độ Ma Hồn Tam Vương để ngư ông đắc lợi",
+              next: "ch7_refine_immortal",
+              require: { cunning: 75 },
+              effect: { cunning: 15, stones: 120 },
+              tag: "Cần Mưu Lược ≥ 75"
+            }
+          ]
+        },
+
+        ch7_refine_immortal: {
+          chapter: "Hồi VII · Tam Vương Sơn & Định Tiên Du",
+          location: "Đỉnh Tam Vương Sơn · Thiên Địa Cộng Chấn",
+          title: "Luyện Chế Lục Chuyển Định Tiên Du!",
+          scene: "cicada",
+          text: [
+            "<p>Cả Phúc Địa Tam Vương bắt đầu sụp đổ, uy áp Cổ Tiên giáng xuống! Đây là cơ hội duy nhất trong năm trăm năm để mượn thiên địa chi khí tại Tam Vương Sơn, lấy <span class='emphasis-jade'>Thái Bạch Vân Sinh</span> chi lực làm dẫn, nghịch thiên luyện chế <b>Lục Chuyển Tiên Cổ: Định Tiên Du</b>!</p>",
+            "<p>Bốn phía cường địch Ngũ Chuyển lao tới, phía trước là <b>Ma Hồn Tam Vương</b> gầm thét ngăn đường!</p>"
+          ],
+          effectOnEnter: { healFull: true },
+          choices: [
+            {
+              text: "Đánh tan Ma Hồn Tam Vương để bảo vệ lò luyện Định Tiên Du! (Đấu Pháp Ngũ Chuyển)",
+              combat: "tam_vuong_ho_ve",
+              effect: { gu: "dinh_tien_du", setRealm: 5 },
+              tag: "Đấu Pháp & Nhận Tiên Cổ!"
+            },
+            {
+              text: "Thúc động Xuân Thu Thiền áp chế tàn hồn, cưỡng ép luyện thành Định Tiên Du bay thẳng Trung Châu!",
+              next: "ch8_hu_immortal_hub",
+              effect: { gu: "dinh_tien_du", setRealm: 5, hp: -60, demonic: 12 },
+              tag: "-60 HP · Nhận Định Tiên Du"
+            }
+          ]
+        },
+
+        ch8_hu_immortal_hub: {
+          chapter: "Hồi VIII · Hồ Tiên Phúc Địa (Còn Tiếp)",
+          location: "Đãng Hồn Sơn · Hồ Tiên Phúc Địa (Trung Châu)",
+          title: "Chủ Nhân Tiểu Thế Giới",
+          scene: "cicada",
+          text: [
+            "<p>Ánh sáng bích ngọc lóe lên! Ngươi xuyên qua hàng vạn dặm không gian từ Nam Cương đặt chân thẳng lên đỉnh <span class='emphasis-jade'>Đãng Hồn Sơn</span> tại <b>Hồ Tiên Phúc Địa</b> (Trung Châu), chính thức trở thành chủ nhân của một tòa Phúc Địa Cổ Tiên!</p>",
+            "<p>Dưới chân là Đảm Thức Cổ vô tận, trong tay là <b>Xuân Thu Thiền</b> & <b>Định Tiên Du</b>. Thế giới Ngũ Vực Cửu Thiên rộng lớn — Bắc Nguyên Vương Đình, Trung Châu Cửu Đại Cổ Phái, Nghĩa Thiên Sơn, Túc Mệnh Chi Chiến... vẫn còn đang chờ ở phía trước!</p>",
+            "<p class='thought'>“Tu hành vô tận. Tại Hồ Tiên Phúc Địa này, ngươi có thể tiếp tục rèn luyện, hợp luyện cổ trùng, khiêu chiến cường địch hoặc tích lũy Nguyên Thạch vô hạn.”</p>"
+          ],
+          effectOnEnter: { healFull: true, stones: 150 },
+          choices: [
+            {
+              text: "Khai thác Đảm Thức Cổ trên Đãng Hồn Sơn (+120 NT, hồi đầy HP & CN)",
+              next: "ch8_hu_immortal_hub",
+              effect: { stones: 120, healFull: true, cunning: 4 },
+              tag: "+120 NT · Hồi Phục"
+            },
+            {
+              text: "Mở Xưởng Hợp Luyện Cổ Trùng",
+              openRefine: true,
+              tag: "Hợp Luyện Cổ"
+            },
+            {
+              text: "Dùng Định Tiên Du khiêu chiến Ma Hồn Tam Vương (Ngũ Chuyển) rèn thực chiến",
+              combat: "tam_vuong_ho_ve",
+              tag: "Khiêu Chiến Boss"
+            },
+            {
+              text: "Quay lại Bạch Cốt Sơn / Thương Gia Thành du ngoạn tiếp",
+              next: "ch6_shang_city",
+              tag: "Du Ngoạn Nam Cương"
+            }
+          ]
+        },
+
+        ending_cicada_death: {
+          ending: "xuan_thu_luan_hoi"
+        }
+      };
+
+      /* =========================================================
+         3. AUDIO SYNTH (Pentatonic Guzheng + Combat SFX)
+         ========================================================= */
+      const SoundFX = (() => {
+        let ctx = null;
+        let enabled = true;
+        let introAudioEl = null;
+        let introWavUrl = null;
+
+        function encodeWav16(samples, sampleRate) {
+          const buf = new ArrayBuffer(44 + samples.length * 2);
+          const v = new DataView(buf);
+          const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) v.setUint8(off + i, s.charCodeAt(i)); };
+          writeStr(0, "RIFF");
+          v.setUint32(4, 36 + samples.length * 2, true);
+          writeStr(8, "WAVE");
+          writeStr(12, "fmt ");
+          v.setUint32(16, 16, true);
+          v.setUint16(20, 1, true);
+          v.setUint16(22, 1, true);
+          v.setUint32(24, sampleRate, true);
+          v.setUint32(28, sampleRate * 2, true);
+          v.setUint16(32, 2, true);
+          v.setUint16(34, 16, true);
+          writeStr(36, "data");
+          v.setUint32(40, samples.length * 2, true);
+          for (let i = 0; i < samples.length; i++) {
+            const s = Math.max(-1, Math.min(1, samples[i]));
+            v.setInt16(44 + i * 2, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+          }
+          return URL.createObjectURL(new Blob([buf], { type: "audio/wav" }));
+        }
+
+        function getIntroWavUrl() {
+          if (introWavUrl) return introWavUrl;
+          const sr = 22050;
+          const durSec = 28;
+          const len = sr * durSec;
+          const buf = new Float32Array(len);
+
+          const addDrum = (tSec, f0 = 115, amp = 0.45) => {
+            const start = Math.floor(tSec * sr);
+            const n = Math.floor(0.65 * sr);
+            let phase = 0;
+            for (let i = 0; i < n && start + i < len; i++) {
+              const t = i / sr;
+              const f = 42 + (f0 - 42) * Math.exp(-t * 8);
+              phase += (2 * Math.PI * f) / sr;
+              const env = Math.min(1, t / 0.008) * Math.exp(-t * 5.2);
+              buf[start + i] += Math.sin(phase) * env * amp;
+            }
+          };
+
+          const addGuzheng = (tSec, freq, dur = 1.6, amp = 0.24) => {
+            const start = Math.floor(tSec * sr);
+            const n = Math.floor(dur * sr);
+            for (let i = 0; i < n && start + i < len; i++) {
+              const t = i / sr;
+              const env = Math.min(1, t / 0.012) * Math.exp(-t * 2.6);
+              const w = Math.sin(2 * Math.PI * freq * t) * 0.65 +
+                        Math.sin(2 * Math.PI * freq * 2 * t) * 0.24 * Math.exp(-t * 4) +
+                        Math.sin(2 * Math.PI * freq * 3 * t) * 0.11 * Math.exp(-t * 6);
+              buf[start + i] += w * env * amp;
+            }
+          };
+
+          // Scene cues matching INTRO_SCENES (0, 4.6, 9.4, 14.8, 19.6, 24.4)
+          const cues = [
+            { t: 0.0, drumF: 110, notes: [196.0, 220.0, 261.6, 293.7, 220.0] },
+            { t: 4.6, drumF: 120, notes: [220.0, 261.6, 329.6, 392.0, 440.0] },
+            { t: 9.4, drumF: 150, notes: [523.3, 392.0, 659.3, 784.0, 659.3, 523.3] },
+            { t: 14.8, drumF: 95, notes: [293.7, 329.6, 392.0, 293.7, 261.6] },
+            { t: 19.6, drumF: 125, notes: [261.6, 329.6, 440.0, 523.3, 659.3] },
+            { t: 24.4, drumF: 105, notes: [130.8, 261.6, 392.0, 523.3] }
+          ];
+          cues.forEach((c) => {
+            addDrum(c.t, c.drumF, 0.42);
+            c.notes.forEach((f, idx) => {
+              addGuzheng(c.t + idx * 0.55, f, 1.7, 0.22);
+              addGuzheng(c.t + idx * 0.55, f * 0.5, 1.8, 0.10);
+            });
+          });
+
+          introWavUrl = encodeWav16(buf, sr);
+          return introWavUrl;
+        }
+
+        function playIntroWebAudioFallback() {
+          const cues = [
+            { t: 0.0, drumF: 110, notes: [196.0, 220.0, 261.6, 293.7, 220.0] },
+            { t: 4.6, drumF: 120, notes: [220.0, 261.6, 329.6, 392.0, 440.0] },
+            { t: 9.4, drumF: 150, notes: [523.3, 392.0, 659.3, 784.0, 659.3, 523.3] },
+            { t: 14.8, drumF: 95, notes: [293.7, 329.6, 392.0, 293.7, 261.6] },
+            { t: 19.6, drumF: 125, notes: [261.6, 329.6, 440.0, 523.3, 659.3] },
+            { t: 24.4, drumF: 105, notes: [130.8, 261.6, 392.0, 523.3] }
+          ];
+          cues.forEach((c) => {
+            drum(c.t, c.drumF, 0.34);
+            c.notes.forEach((f, idx) => {
+              pluck(f, 1.5, 0.24, "triangle", c.t + idx * 0.55);
+              pluck(f * 0.5, 1.6, 0.12, "sine", c.t + idx * 0.55);
+            });
+          });
+        }
+
+        function startIntroAudio() {
+          if (!enabled) return;
+          unlock();
+          let fellBack = false;
+          const triggerFallback = () => {
+            if (fellBack) return;
+            fellBack = true;
+            playIntroWebAudioFallback();
+          };
+          try {
+            if (!introAudioEl) {
+              introAudioEl = new Audio();
+              introAudioEl.preload = "auto";
+            }
+            introAudioEl.onerror = triggerFallback;
+            introAudioEl.src = getIntroWavUrl();
+            introAudioEl.currentTime = 0;
+            introAudioEl.volume = 1.0;
+            const p = introAudioEl.play();
+            if (p && typeof p.catch === "function") {
+              p.catch(triggerFallback);
+            }
+          } catch {
+            triggerFallback();
+          }
+        }
+
+        function stopIntroAudio() {
+          if (introAudioEl) {
+            try {
+              introAudioEl.pause();
+              introAudioEl.currentTime = 0;
+            } catch {}
+          }
+        }
+
+        function ensure() {
+          if (!enabled) return null;
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!ctx && AC) {
+            ctx = new AC();
+          }
+          if (ctx && ctx.state === "suspended") ctx.resume().catch(() => {});
+          return ctx;
+        }
+
+        function unlock() {
+          const c = ensure();
+          if (!c) return;
+          if (c.state === "suspended") c.resume().catch(() => {});
+          try {
+            const buf = c.createBuffer(1, 1, 22050);
+            const src = c.createBufferSource();
+            src.buffer = buf;
+            src.connect(c.destination);
+            src.start(0);
+          } catch {}
+        }
+
+        function pluck(freq = 392, dur = 0.55, gainAmt = 0.22, type = "triangle", delaySec = 0) {
+          const c = ensure();
+          if (!c) return;
+          try {
+            const t0 = c.currentTime + delaySec;
+            const osc = c.createOscillator();
+            const gain = c.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, t0);
+            osc.frequency.exponentialRampToValueAtTime(Math.max(40, freq * 0.992), t0 + dur);
+            gain.gain.setValueAtTime(0.0001, t0);
+            gain.gain.linearRampToValueAtTime(gainAmt, t0 + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+            osc.connect(gain);
+            gain.connect(c.destination);
+            osc.start(t0);
+            osc.stop(t0 + dur + 0.03);
+          } catch {}
+        }
+
+        function drum(delaySec = 0, freqStart = 120, gainAmt = 0.30) {
+          const c = ensure();
+          if (!c) return;
+          try {
+            const t0 = c.currentTime + delaySec;
+            const osc = c.createOscillator();
+            const gain = c.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freqStart, t0);
+            osc.frequency.exponentialRampToValueAtTime(42, t0 + 0.45);
+            gain.gain.setValueAtTime(0.0001, t0);
+            gain.gain.linearRampToValueAtTime(gainAmt, t0 + 0.01);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.55);
+            osc.connect(gain);
+            gain.connect(c.destination);
+            osc.start(t0);
+            osc.stop(t0 + 0.6);
+          } catch {}
+        }
+
+        return {
+          isEnabled: () => enabled,
+          unlock,
+          note: pluck,
+          drum,
+          startIntroAudio,
+          stopIntroAudio,
+          toggle: () => {
+            enabled = !enabled;
+            if (enabled) unlock();
+            else stopIntroAudio();
+            return enabled;
+          },
+          choice: () => pluck([261.6, 293.7, 329.6, 392.0, 440.0][Math.floor(Math.random() * 5)], 0.42, 0.16, "triangle"),
+          chapter: () => {
+            drum(0, 110, 0.25);
+            pluck(261.6, 0.75, 0.18, "triangle", 0);
+            pluck(392.0, 0.85, 0.17, "triangle", 0.16);
+            pluck(523.3, 1.0, 0.15, "triangle", 0.32);
+          },
+          hit: () => { drum(0, 150, 0.24); pluck(115, 0.22, 0.2, "sawtooth", 0); },
+          heal: () => { pluck(392, 0.45, 0.18, "sine", 0); pluck(523.3, 0.55, 0.16, "sine", 0.12); },
+          refineOk: () => { pluck(329.6, 0.45, 0.18, "triangle", 0); pluck(440, 0.45, 0.18, "triangle", 0.11); pluck(659.3, 0.75, 0.2, "triangle", 0.22); },
+          refineFail: () => { pluck(185, 0.5, 0.2, "sawtooth", 0); pluck(146.8, 0.6, 0.2, "sawtooth", 0.16); },
+          combatStart: () => { drum(0, 125, 0.28); pluck(98, 0.6, 0.22, "triangle", 0); pluck(130.8, 0.6, 0.2, "triangle", 0.18); }
+        };
+      })();
+
+      /* =========================================================
+         4. STATE & META (Save / Load / Rebirth Bonuses)
+         ========================================================= */
+      function loadMeta() {
+        try {
+          const raw = localStorage.getItem(META_KEY);
+          if (raw) return JSON.parse(raw);
+        } catch {}
+        return { endings: [], rebirths: 0 };
+      }
+      function saveMeta() {
+        try { localStorage.setItem(META_KEY, JSON.stringify(meta)); } catch {}
+      }
+
+      let meta = loadMeta();
+      let state = null;
+      let combatState = null;
+      let typingTimer = null;
+      let currentFullHtml = "";
+      let activeDrawerTab = "gu";
+
+      function freshState() {
+        const bonusRebirth = Math.min(meta.rebirths, 5);
+        return {
+          nodeId: "intro_rebirth",
+          realm: 1,
+          aptitude: "Bính Đẳng (44%)",
+          hp: 100 + bonusRebirth * 10,
+          maxHp: 100 + bonusRebirth * 10,
+          cn: 48 + bonusRebirth * 6,
+          maxCn: 48 + bonusRebirth * 6,
+          stones: 15 + bonusRebirth * 12,
+          cunning: 35 + bonusRebirth * 5,
+          demonic: 40,
+          rep: 20,
+          gu: ["xuan_thu_thien", "nguyet_quang"],
+          flags: {},
+          enteredNodes: {},
+          log: [],
+          quoteIdx: 0,
+          endingId: null
+        };
+      }
+
+      function saveGame() {
+        if (!state) return;
+        try {
+          localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+          const el = document.getElementById("save-status");
+          if (el) el.textContent = "Đã tự động lưu ký ức";
+        } catch {}
+      }
+
+      function loadGame() {
+        try {
+          const raw = localStorage.getItem(SAVE_KEY);
+          if (raw) return JSON.parse(raw);
+        } catch {}
+        return null;
+      }
+
+      /* =========================================================
+         5. INK-WASH CANVAS ART (Adapts to Light & Dark Theme)
+         ========================================================= */
+      function isLightTheme() {
+        return document.documentElement.classList.contains("light") ||
+          (() => {
+            const bg = getComputedStyle(document.documentElement).getPropertyValue("--background").trim();
+            if (bg.startsWith("#") && bg.length >= 7) {
+              const r = parseInt(bg.slice(1, 3), 16);
+              const g = parseInt(bg.slice(3, 5), 16);
+              const b = parseInt(bg.slice(5, 7), 16);
+              return (r * 0.299 + g * 0.587 + b * 0.114) > 150;
+            }
+            return false;
+          })();
+      }
+
+      let currentSceneMood = "cicada";
+      const particles = Array.from({ length: 40 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        s: 1 + Math.random() * 2.4,
+        vx: (Math.random() - 0.5) * 0.0005,
+        vy: 0.0004 + Math.random() * 0.001,
+        a: 0.25 + Math.random() * 0.55
+      }));
+
+      function drawInkLandscape(canvas, mood, time) {
+        if (!canvas) return;
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.floor(rect.width * dpr);
+        const h = Math.floor(rect.height * dpr);
+        if (canvas.width !== w || canvas.height !== h) {
+          canvas.width = w;
+          canvas.height = h;
+        }
+        const ctx = canvas.getContext("2d");
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        const W = rect.width;
+        const H = rect.height;
+        const light = isLightTheme();
+
+        // Sky wash
+        const grad = ctx.createLinearGradient(0, 0, 0, H);
+        if (mood === "blood") {
+          grad.addColorStop(0, light ? "#e8d2cd" : "#221012");
+          grad.addColorStop(0.55, light ? "#d9aba4" : "#3a1519");
+          grad.addColorStop(1, light ? "#f2e9e4" : "#181012");
+        } else if (mood === "ice") {
+          grad.addColorStop(0, light ? "#dce8ee" : "#101b24");
+          grad.addColorStop(0.6, light ? "#c8dce6" : "#1b2e3d");
+          grad.addColorStop(1, light ? "#eef3f5" : "#101820");
+        } else if (mood === "cave") {
+          grad.addColorStop(0, light ? "#d8d4cb" : "#141614");
+          grad.addColorStop(0.6, light ? "#bfb9ac" : "#1e241f");
+          grad.addColorStop(1, light ? "#ebe7df" : "#121412");
+        } else if (mood === "cicada") {
+          grad.addColorStop(0, light ? "#ede4d5" : "#171412");
+          grad.addColorStop(0.55, light ? "#dfcbba" : "#2a1916");
+          grad.addColorStop(1, light ? "#f5efe6" : "#141212");
+        } else {
+          // mountain / village
+          grad.addColorStop(0, light ? "#e4e2dc" : "#131618");
+          grad.addColorStop(0.6, light ? "#d4d2c9" : "#1d2226");
+          grad.addColorStop(1, light ? "#f2efe9" : "#121416");
+        }
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Celestial Moon / Sun disc
+        const moonX = mood === "blood" ? W * 0.78 : W * 0.72;
+        const moonY = H * 0.34;
+        const moonR = Math.min(W, H) * (mood === "blood" ? 0.24 : 0.18);
+        const moonColor = mood === "blood"
+          ? "rgba(181, 45, 48, 0.78)"
+          : mood === "cicada"
+          ? "rgba(214, 166, 86, 0.48)"
+          : mood === "ice"
+          ? (light ? "rgba(255,255,255,0.75)" : "rgba(210, 232, 248, 0.42)")
+          : (light ? "rgba(195, 70, 62, 0.32)" : "rgba(229, 210, 175, 0.32)");
+
+        const glow = ctx.createRadialGradient(moonX, moonY, moonR * 0.2, moonX, moonY, moonR * 2.2);
+        glow.addColorStop(0, moonColor);
+        glow.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(moonX, moonY, moonR * 2.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = moonColor;
+        ctx.beginPath();
+        ctx.arc(moonX, moonY, moonR, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Layered Ink-Wash Mountain Silhouettes
+        const layers = [
+          { amp: 0.28, base: 0.62, freq: 1.4, shift: 0.2, col: light ? "rgba(65,70,74,0.16)" : "rgba(12,14,16,0.42)" },
+          { amp: 0.22, base: 0.72, freq: 2.3, shift: 1.5, col: light ? "rgba(42,46,50,0.28)" : "rgba(8,10,12,0.62)" },
+          { amp: 0.16, base: 0.84, freq: 3.1, shift: 2.8, col: light ? "rgba(26,28,32,0.45)" : "rgba(5,6,8,0.82)" }
+        ];
+        if (mood === "blood") {
+          layers[2].col = light ? "rgba(85,22,24,0.42)" : "rgba(28,8,10,0.84)";
+        } else if (mood === "ice") {
+          layers[1].col = light ? "rgba(68,95,112,0.25)" : "rgba(18,32,44,0.64)";
+          layers[2].col = light ? "rgba(38,62,78,0.38)" : "rgba(10,18,28,0.8)";
+        }
+
+        layers.forEach((L, idx) => {
+          ctx.fillStyle = L.col;
+          ctx.beginPath();
+          ctx.moveTo(0, H);
+          const steps = 48;
+          for (let i = 0; i <= steps; i++) {
+            const x = (i / steps) * W;
+            const n = Math.sin(i * 0.22 * L.freq + L.shift) * 0.6 +
+                      Math.cos(i * 0.45 * L.freq + idx * 1.9) * 0.4;
+            const y = H * L.base - Math.abs(n) * H * L.amp;
+            ctx.lineTo(x, y);
+          }
+          ctx.lineTo(W, H);
+          ctx.closePath();
+          ctx.fill();
+        });
+
+        // Subtle mist drift
+        const mistX = ((time * 0.012) % W);
+        const mistGrad = ctx.createLinearGradient(0, H * 0.55, 0, H);
+        mistGrad.addColorStop(0, "rgba(0,0,0,0)");
+        mistGrad.addColorStop(0.5, light ? "rgba(255,252,245,0.28)" : "rgba(220,215,205,0.06)");
+        mistGrad.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = mistGrad;
+        ctx.fillRect(0, H * 0.55, W, H * 0.45);
+        ctx.fillStyle = light ? "rgba(255,250,242,0.22)" : "rgba(255,255,255,0.03)";
+        ctx.beginPath();
+        ctx.ellipse(mistX, H * 0.72, W * 0.35, H * 0.09, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Falling particles: ash / snow / wine glow / blood drops / golden time dust
+        particles.forEach((p) => {
+          p.x += p.vx + Math.sin(time * 0.001 + p.s * 3) * 0.0002;
+          p.y += p.vy * (mood === "blood" ? 1.25 : mood === "ice" ? 0.9 : 0.6);
+          if (p.y > 1.05) { p.y = -0.05; p.x = Math.random(); }
+          if (p.x > 1.05) p.x = -0.05;
+          if (p.x < -0.05) p.x = 1.05;
+
+          const px = p.x * W;
+          const py = p.y * H;
+          if (mood === "blood") {
+            ctx.fillStyle = `rgba(195, 52, 55, ${p.a})`;
+          } else if (mood === "ice") {
+            ctx.fillStyle = light ? `rgba(70,110,140,${p.a * 0.7})` : `rgba(220, 240, 255, ${p.a * 0.85})`;
+          } else if (mood === "cave") {
+            ctx.fillStyle = `rgba(110, 185, 145, ${p.a * 0.75})`;
+          } else if (mood === "cicada") {
+            ctx.fillStyle = `rgba(218, 170, 82, ${p.a * 0.8})`;
+          } else {
+            ctx.fillStyle = light ? `rgba(155, 52, 48, ${p.a * 0.5})` : `rgba(235, 220, 200, ${p.a * 0.5})`;
+          }
+          ctx.beginPath();
+          ctx.arc(px, py, p.s, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // Village pagoda silhouette detail
+        if (mood === "village") {
+          const tx = W * 0.22;
+          const ty = H * 0.76;
+          ctx.fillStyle = light ? "rgba(35,30,30,0.45)" : "rgba(8,8,10,0.8)";
+          ctx.fillRect(tx - 14, ty - 20, 28, 28);
+          ctx.beginPath();
+          ctx.moveTo(tx - 24, ty - 18);
+          ctx.lineTo(tx, ty - 34);
+          ctx.lineTo(tx + 24, ty - 18);
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = "rgba(225, 165, 72, 0.75)";
+          ctx.fillRect(tx - 3, ty - 10, 6, 8);
+        }
+
+        ctx.restore();
+      }
+
+      let rafId = null;
+      function animateCanvases(ts) {
+        const introSec = document.getElementById("intro-screen");
+        if (introSec && !introSec.classList.contains("hidden") && typeof drawIntroFrame === "function") {
+          drawIntroFrame(ts);
+        }
+        const titleSec = document.getElementById("title-screen");
+        if (titleSec && !titleSec.classList.contains("hidden")) {
+          drawInkLandscape(document.getElementById("title-canvas"), "cicada", ts);
+        }
+        const gameSec = document.getElementById("game-screen");
+        if (gameSec && !gameSec.classList.contains("hidden")) {
+          drawInkLandscape(document.getElementById("scene-canvas"), currentSceneMood, ts);
+        }
+        rafId = requestAnimationFrame(animateCanvases);
+      }
+
+      /* =========================================================
+         6. UI HELPERS: TOAST, STATS, REQUIREMENTS, LOG
+         ========================================================= */
+      function toast(msg, kind = "info") {
+        const container = document.getElementById("toast-container");
+        const el = document.createElement("div");
+        const borderCol = kind === "good" ? "border-[#2f7d6d]" : kind === "bad" ? "border-[#b53437]" : "border-[var(--border)]";
+        el.className = `pointer-events-auto anim-enter px-3.5 py-2 rounded-md border ${borderCol} bg-[var(--card)] text-xs text-[var(--foreground)] shadow-md`;
+        el.textContent = msg;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = "0";
+          el.style.transition = "opacity 0.25s ease";
+          setTimeout(() => el.remove(), 260);
+        }, 2800);
+      }
+
+      function addLog(text) {
+        if (!state) return;
+        state.log.unshift({ text, chapter: (NODES[state.nodeId] && NODES[state.nodeId].chapter) || "" });
+        if (state.log.length > 40) state.log.pop();
+      }
+
+      function checkRequirement(req) {
+        if (!req) return { ok: true, reason: "" };
+        if (req.stones && state.stones < req.stones) return { ok: false, reason: `Cần ${req.stones} NT` };
+        if (req.cunning && state.cunning < req.cunning) return { ok: false, reason: `Cần Mưu Lược ≥ ${req.cunning}` };
+        if (req.demonic && state.demonic < req.demonic) return { ok: false, reason: `Cần Tâm Ma ≥ ${req.demonic}` };
+        if (req.rep && state.rep < req.rep) return { ok: false, reason: `Cần Uy Vọng ≥ ${req.rep}` };
+        if (req.gu && !state.gu.includes(req.gu)) return { ok: false, reason: `Cần ${GU_DB[req.gu]?.name || req.gu}` };
+        return { ok: true, reason: "" };
+      }
+
+      function essenceType(realm) {
+        if (realm === 1) return "Thanh Đồng";
+        if (realm === 2) return "Xích Thiết";
+        if (realm === 3) return "Bạch Ngân";
+        return "Hoàng Kim";
+      }
+
+      function setRealmStats(newRealm) {
+        if (newRealm <= state.realm) return;
+        state.realm = newRealm;
+        state.maxHp = 100 + (newRealm - 1) * 45 + Math.min(meta.rebirths, 5) * 10;
+        state.maxCn = 48 + (newRealm - 1) * 28 + Math.min(meta.rebirths, 5) * 6;
+        state.hp = state.maxHp;
+        state.cn = state.maxCn;
+        toast(`Đột phá ${RANK_LABELS[newRealm]}! (${essenceType(newRealm)} Chân Nguyên)`, "good");
+      }
+
+      function applyEffect(eff) {
+        const notes = [];
+        if (!eff) return notes;
+        if (eff.hp) {
+          state.hp = Math.max(1, Math.min(state.maxHp, state.hp + eff.hp));
+          notes.push(`${eff.hp > 0 ? "+" : ""}${eff.hp} HP`);
+        }
+        if (eff.healFull) {
+          state.hp = state.maxHp;
+          state.cn = state.maxCn;
+          notes.push("Hồi phục toàn bộ HP & CN");
+        }
+        if (eff.stones) {
+          state.stones = Math.max(0, state.stones + eff.stones);
+          notes.push(`${eff.stones > 0 ? "+" : ""}${eff.stones} NT`);
+        }
+        if (eff.cunning) {
+          state.cunning = Math.max(0, Math.min(100, state.cunning + eff.cunning));
+          notes.push(`${eff.cunning > 0 ? "+" : ""}${eff.cunning} Mưu Lược`);
+        }
+        if (eff.demonic) {
+          state.demonic = Math.max(0, Math.min(100, state.demonic + eff.demonic));
+          notes.push(`${eff.demonic > 0 ? "+" : ""}${eff.demonic} Tâm Ma`);
+        }
+        if (eff.rep) {
+          state.rep = Math.max(0, Math.min(100, state.rep + eff.rep));
+          notes.push(`${eff.rep > 0 ? "+" : ""}${eff.rep} Uy Vọng`);
+        }
+        if (eff.flag) state.flags[eff.flag] = true;
+        if (eff.aptitude) {
+          state.aptitude = eff.aptitude;
+          notes.push(`Tư chất: ${eff.aptitude}`);
+        }
+        if (eff.realmUp && state.realm < 2) {
+          state.maxCn += 12;
+          state.cn = state.maxCn;
+          notes.push("Tinh luyện Chân Nguyên (+12 max CN)");
+        }
+        if (eff.setRealm) {
+          setRealmStats(eff.setRealm);
+          notes.push(`Đột phá ${RANK_LABELS[eff.setRealm]}`);
+        }
+        [eff.gu, eff.gu2].forEach((gid) => {
+          if (gid && GU_DB[gid] && !state.gu.includes(gid)) {
+            state.gu.push(gid);
+            notes.push(`Nhận Cổ: ${GU_DB[gid].name}`);
+            toast(`Thu phục ${GU_DB[gid].name}!`, "good");
+          }
+        });
+        return notes;
+      }
+
+      function updateHUD() {
+        if (!state) return;
+        const node = NODES[state.nodeId] || {};
+        document.getElementById("hud-chapter").textContent = node.chapter || "Cổ Chân Nhân";
+        document.getElementById("hud-realm").textContent = `${RANK_LABELS[state.realm]} · ${state.aptitude}`;
+        const hpPct = Math.max(0, Math.min(100, (state.hp / state.maxHp) * 100));
+        const cnPct = Math.max(0, Math.min(100, (state.cn / state.maxCn) * 100));
+        document.getElementById("hud-hp").textContent = `${state.hp}/${state.maxHp}`;
+        document.getElementById("hud-hp-bar").style.width = `${hpPct}%`;
+        document.getElementById("hud-cn").textContent = `${state.cn}/${state.maxCn}`;
+        document.getElementById("hud-cn-bar").style.width = `${cnPct}%`;
+        document.getElementById("hud-stones").textContent = state.stones;
+        document.getElementById("hud-gu-count").textContent = state.gu.length;
+
+        document.getElementById("m-hud-hp").textContent = `${state.hp}/${state.maxHp}`;
+        document.getElementById("m-hud-cn").textContent = `${state.cn}/${state.maxCn}`;
+        document.getElementById("m-hud-stones").textContent = state.stones;
+
+        // Sidebar
+        document.getElementById("side-rank-tag").textContent = `${state.realm} chuyển`;
+        document.getElementById("side-aptitude").textContent = state.aptitude;
+        document.getElementById("side-essence-type").textContent = essenceType(state.realm);
+        document.getElementById("side-cunning").textContent = state.cunning;
+        document.getElementById("side-demonic").textContent = state.demonic;
+        document.getElementById("side-rep").textContent = state.rep;
+        document.getElementById("side-demonic-bar").style.width = `${state.demonic}%`;
+        document.getElementById("side-align-label").textContent =
+          state.demonic >= 65 ? "Cực Ma" : state.demonic >= 42 ? "Ngụy Trang" : "Chính Diện";
+
+        const sideGu = document.getElementById("side-gu-list");
+        sideGu.innerHTML = state.gu.map((gid) => {
+          const g = GU_DB[gid];
+          return `<div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded border border-[var(--card-border)] bg-[var(--background)]">
+            <span class="font-medium truncate">${g.name}</span>
+            <span class="text-xs text-[var(--muted-foreground)] shrink-0 font-mono">${g.rank}c</span>
+          </div>`;
+        }).join("");
+
+        const endingCount = `${meta.endings.length}/6`;
+        document.getElementById("title-ending-count").textContent = endingCount;
+        document.getElementById("footer-ending-count").textContent = endingCount;
+      }
+
+      /* =========================================================
+         7. STORY RENDERING (with fast clickable typewriter)
+         ========================================================= */
+      function finishTyping() {
+        if (typingTimer) {
+          clearInterval(typingTimer);
+          typingTimer = null;
+        }
+        const el = document.getElementById("story-text");
+        if (el && currentFullHtml) {
+          el.innerHTML = currentFullHtml;
+        }
+        document.getElementById("btn-skip-text").classList.add("hidden");
+      }
+
+      function renderStoryHtmlWithFade(html) {
+        finishTyping();
+        currentFullHtml = html;
+        const container = document.getElementById("story-text");
+        const skipBtn = document.getElementById("btn-skip-text");
+
+        // Paragraph-by-paragraph progressive reveal (snappy & preserves HTML tags!)
+        const temp = document.createElement("div");
+        temp.innerHTML = html;
+        const blocks = Array.from(temp.children);
+        container.innerHTML = "";
+        if (blocks.length <= 1) {
+          container.innerHTML = html;
+          return;
+        }
+        let idx = 0;
+        const appendNext = () => {
+          if (idx >= blocks.length) {
+            finishTyping();
+            return;
+          }
+          const clone = blocks[idx].cloneNode(true);
+          clone.classList.add("anim-enter");
+          container.appendChild(clone);
+          idx++;
+        };
+        appendNext();
+        skipBtn.classList.remove("hidden");
+        typingTimer = setInterval(appendNext, 420);
+      }
+
+      function goToNode(nodeId, pendingNotes = []) {
+        const node = NODES[nodeId];
+        if (!node) {
+          console.error("Missing node:", nodeId);
+          return;
+        }
+        if (node.ending) {
+          triggerEnding(node.ending);
+          return;
+        }
+
+        state.nodeId = nodeId;
+        state.quoteIdx = (state.quoteIdx + 1) % QUOTES.length;
+        document.getElementById("side-quote").textContent = QUOTES[state.quoteIdx];
+
+        let notes = [...pendingNotes];
+        if (node.effectOnEnter && !state.enteredNodes[nodeId]) {
+          state.enteredNodes[nodeId] = true;
+          notes = notes.concat(applyEffect(node.effectOnEnter));
+        }
+
+        currentSceneMood = node.scene || "mountain";
+        document.getElementById("scene-location").textContent = node.location;
+        document.getElementById("scene-title").textContent = node.title;
+
+        document.getElementById("combat-panel").classList.add("hidden");
+        document.getElementById("ending-panel").classList.add("hidden");
+        document.getElementById("story-panel").classList.remove("hidden");
+
+        renderStoryHtmlWithFade(node.text.join(""));
+
+        const deltaEl = document.getElementById("node-delta");
+        if (notes.length > 0) {
+          deltaEl.innerHTML = notes.map((n) =>
+            `<span class="px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] font-medium">${n}</span>`
+          ).join("");
+          deltaEl.classList.remove("hidden");
+        } else {
+          deltaEl.classList.add("hidden");
+        }
+
+        renderChoices(node.choices);
+        updateHUD();
+        saveGame();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function renderChoices(choices) {
+        const list = document.getElementById("choices-list");
+        list.innerHTML = "";
+        choices.forEach((c, idx) => {
+          const check = checkRequirement(c.require);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.disabled = !check.ok;
+          btn.className = `choice-btn w-full text-left px-4 py-3 rounded-md border flex items-start justify-between gap-3 ${
+            check.ok
+              ? "border-[var(--border)] bg-[var(--background)] hover:bg-[var(--content)] cursor-pointer"
+              : "border-[var(--card-border)] bg-[var(--content)]/60 opacity-60 cursor-not-allowed"
+          }`;
+          btn.innerHTML = `
+            <div class="flex items-start gap-2.5 min-w-0">
+              <span class="font-mono text-xs px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] shrink-0 mt-0.5">${idx + 1}</span>
+              <span class="font-literary text-sm sm:text-[15px] leading-snug ${check.ok ? "text-[var(--foreground)]" : "text-[var(--muted-foreground)]"}">${c.text}</span>
+            </div>
+            <span class="text-xs px-2 py-0.5 rounded shrink-0 whitespace-nowrap border ${
+              check.ok
+                ? "border-[#b53437]/40 text-[#b53437] bg-[var(--card)]"
+                : "border-[var(--border)] text-[var(--muted-foreground)]"
+            }">${check.ok ? (c.tag || "Chọn") : check.reason}</span>
+          `;
+          if (check.ok) {
+            btn.addEventListener("click", () => handleChoice(c));
+          }
+          list.appendChild(btn);
+        });
+      }
+
+      function handleChoice(c) {
+        finishTyping();
+        if (c.openRefine) {
+          SoundFX.choice();
+          openDrawer("refine");
+          return;
+        }
+        SoundFX.choice();
+        addLog(c.text);
+        const notes = applyEffect(c.effect);
+        if (c.combat) {
+          startCombat(c.combat, notes);
+          return;
+        }
+        if (c.ending) {
+          triggerEnding(c.ending);
+          return;
+        }
+        if (c.next) {
+          const prevChapter = NODES[state.nodeId]?.chapter;
+          const nextChapter = NODES[c.next]?.chapter;
+          if (prevChapter !== nextChapter) SoundFX.chapter();
+          goToNode(c.next, notes);
+        }
+      }
+
+      /* =========================================================
+         8. TURN-BASED COMBAT (Cổ Sư Đấu Pháp)
+         ========================================================= */
+      function showFloatingDmg(boxId, text, color = "#b53437") {
+        const box = document.getElementById(boxId);
+        if (!box) return;
+        const el = document.createElement("div");
+        el.className = "float-dmg absolute top-2 right-4 font-mono font-bold text-base z-20";
+        el.style.color = color;
+        el.textContent = text;
+        box.appendChild(el);
+        box.classList.remove("anim-shake");
+        void box.offsetWidth;
+        box.classList.add("anim-shake");
+        setTimeout(() => el.remove(), 980);
+      }
+
+      function addCombatLog(html) {
+        const log = document.getElementById("combat-log");
+        const p = document.createElement("div");
+        p.innerHTML = html;
+        log.appendChild(p);
+        log.scrollTop = log.scrollHeight;
+      }
+
+      function startCombat(enemyId, notes = []) {
+        const def = ENEMIES[enemyId];
+        if (!def) return;
+        SoundFX.combatStart();
+        combatState = {
+          def,
+          enemyHp: def.maxHp,
+          enemyShield: 0,
+          enemyVuln: false,
+          enemyStun: false,
+          playerShield: 0,
+          playerBoost: 0,
+          playerDodge: false,
+          turn: 1,
+          cicadaUsed: false,
+          busy: false,
+          nextMove: def.moves[0]
+        };
+
+        document.getElementById("story-panel").classList.add("hidden");
+        document.getElementById("ending-panel").classList.add("hidden");
+        document.getElementById("combat-panel").classList.remove("hidden");
+        document.getElementById("combat-log").innerHTML = "";
+        addCombatLog(`<span class="text-[#b53437] font-semibold">Đấu pháp khai mở!</span> Ngươi đối mặt với <b>${def.name}</b> (${def.realm}).`);
+        if (notes.length) addCombatLog(`<span class="text-[var(--muted-foreground)]">${notes.join(" · ")}</span>`);
+        renderCombat();
+      }
+
+      function renderCombat() {
+        if (!combatState) return;
+        const c = combatState;
+        document.getElementById("combat-turn-label").textContent = `Hiệp ${c.turn}`;
+        document.getElementById("combat-intent").textContent =
+          c.enemyStun ? "Địch bị đóng băng!" : `Dự định: ${c.nextMove.name}`;
+
+        document.getElementById("combat-p-realm").textContent = `${RANK_LABELS[state.realm]}`;
+        document.getElementById("combat-p-hp-text").textContent = `${state.hp}/${state.maxHp}`;
+        document.getElementById("combat-p-hp-bar").style.width = `${Math.max(0, (state.hp / state.maxHp) * 100)}%`;
+        document.getElementById("combat-p-cn-text").textContent = `${state.cn}/${state.maxCn}`;
+        document.getElementById("combat-p-cn-bar").style.width = `${Math.max(0, (state.cn / state.maxCn) * 100)}%`;
+
+        document.getElementById("combat-e-name").textContent = c.def.name;
+        document.getElementById("combat-e-realm").textContent = c.def.realm;
+        document.getElementById("combat-e-desc").textContent = c.def.desc;
+        document.getElementById("combat-e-hp-text").textContent = `${Math.max(0, c.enemyHp)}/${c.def.maxHp}`;
+        document.getElementById("combat-e-hp-bar").style.width = `${Math.max(0, (c.enemyHp / c.def.maxHp) * 100)}%`;
+
+        const pBuffs = [];
+        if (c.playerShield > 0) pBuffs.push(`<span class="text-xs px-1.5 py-0.5 rounded bg-[var(--content)] border border-[var(--border)]">Giáp ${c.playerShield}</span>`);
+        if (c.playerBoost > 0) pBuffs.push(`<span class="text-xs px-1.5 py-0.5 rounded bg-[var(--content)] border border-[#2f7d6d]/50 text-[#2f7d6d]">+${Math.round(c.playerBoost * 100)}% ST</span>`);
+        if (c.playerDodge) pBuffs.push(`<span class="text-xs px-1.5 py-0.5 rounded bg-[var(--content)] border border-[#b8862d]/50 text-[#b8862d]">Né đòn</span>`);
+        document.getElementById("combat-p-buffs").innerHTML = pBuffs.join("");
+
+        const eBuffs = [];
+        if (c.enemyShield > 0) eBuffs.push(`<span class="text-xs px-1.5 py-0.5 rounded bg-[var(--content)] border border-[var(--border)]">Giáp ${c.enemyShield}</span>`);
+        if (c.enemyVuln) eBuffs.push(`<span class="text-xs px-1.5 py-0.5 rounded bg-[var(--content)] border border-[#b53437]/50 text-[#b53437]">Lộ điểm yếu</span>`);
+        if (c.enemyStun) eBuffs.push(`<span class="text-xs px-1.5 py-0.5 rounded bg-[var(--content)] border border-[#4a90c2]/60 text-[#4a90c2]">Choáng</span>`);
+        document.getElementById("combat-e-buffs").innerHTML = eBuffs.join("");
+
+        // Actions
+        const acts = document.getElementById("combat-actions");
+        acts.innerHTML = "";
+
+        state.gu.forEach((gid) => {
+          const g = GU_DB[gid];
+          if (!g || !g.combat) return;
+          const canCast = state.cn >= g.combat.cost && !c.busy;
+          const btn = document.createElement("button");
+          btn.disabled = !canCast;
+          btn.className = `px-3 py-2.5 rounded-md border text-left transition ${
+            canCast
+              ? "border-[var(--border)] bg-[var(--background)] hover:border-[#b53437] cursor-pointer"
+              : "border-[var(--card-border)] bg-[var(--content)] opacity-50 cursor-not-allowed"
+          }`;
+          btn.innerHTML = `
+            <div class="flex justify-between items-center gap-2 text-xs sm:text-sm font-semibold">
+              <span class="truncate">${g.combat.label}</span>
+              <span class="font-mono text-xs text-[#2f7d6d] shrink-0">${g.combat.cost} CN</span>
+            </div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${g.name} · ${g.combat.info}</div>
+          `;
+          btn.addEventListener("click", () => playerCastGu(g));
+          acts.appendChild(btn);
+        });
+
+        // Basic attack
+        const basicBtn = document.createElement("button");
+        basicBtn.disabled = c.busy;
+        basicBtn.className = "px-3 py-2.5 rounded-md border border-[var(--border)] bg-[var(--background)] hover:border-[var(--foreground)] text-left cursor-pointer";
+        basicBtn.innerHTML = `
+          <div class="flex justify-between items-center text-xs sm:text-sm font-semibold">
+            <span>Quyền Cước Cận Chiến</span><span class="font-mono text-xs text-[var(--muted-foreground)]">+10 CN</span>
+          </div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">14 ST cơ bản & hồi nhẹ Chân Nguyên</div>
+        `;
+        basicBtn.addEventListener("click", () => playerBasicAction("strike"));
+        acts.appendChild(basicBtn);
+
+        // Absorb Primeval Stone
+        const stoneBtn = document.createElement("button");
+        stoneBtn.disabled = c.busy || state.stones < 5;
+        stoneBtn.className = `px-3 py-2.5 rounded-md border text-left ${
+          state.stones >= 5 && !c.busy
+            ? "border-[var(--border)] bg-[var(--background)] hover:border-[#b8862d] cursor-pointer"
+            : "border-[var(--card-border)] bg-[var(--content)] opacity-50 cursor-not-allowed"
+        }`;
+        stoneBtn.innerHTML = `
+          <div class="flex justify-between items-center text-xs sm:text-sm font-semibold">
+            <span>Hấp Thu Nguyên Thạch</span><span class="font-mono text-xs text-[#b8862d]">-5 NT</span>
+          </div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Hồi 38 CN & 16 HP tức thì</div>
+        `;
+        stoneBtn.addEventListener("click", () => playerBasicAction("stone"));
+        acts.appendChild(stoneBtn);
+
+        updateHUD();
+      }
+
+      function dealDamageToEnemy(rawDmg, pierce = false) {
+        const c = combatState;
+        let dmg = Math.round(rawDmg * (1 + c.playerBoost) * (c.enemyVuln ? 1.4 : 1));
+        c.playerBoost = 0;
+        if (!pierce && c.enemyShield > 0) {
+          const absorbed = Math.min(c.enemyShield, dmg);
+          c.enemyShield -= absorbed;
+          dmg -= absorbed;
+        }
+        c.enemyHp = Math.max(0, c.enemyHp - dmg);
+        showFloatingDmg("combat-enemy-box", `-${dmg}`, "#b53437");
+        SoundFX.hit();
+        return dmg;
+      }
+
+      function playerCastGu(gu) {
+        const c = combatState;
+        if (!c || c.busy) return;
+        const sk = gu.combat;
+        if (state.cn < sk.cost) return;
+        state.cn -= sk.cost;
+        c.busy = true;
+
+        const parts = [`Ngươi thúc động <b>${gu.name}</b> — <i>${sk.label}</i>`];
+        if (sk.dmg) {
+          const real = dealDamageToEnemy(sk.dmg + (state.realm - 1) * 4, Boolean(sk.pierce));
+          parts.push(`gây <b class="text-[#b53437]">${real}</b> sát thương!`);
+        }
+        if (sk.drain) {
+          state.hp = Math.min(state.maxHp, state.hp + sk.drain);
+          showFloatingDmg("combat-player-box", `+${sk.drain}`, "#2f7d6d");
+          parts.push(`hút lại <b>${sk.drain} HP</b>.`);
+        }
+        if (sk.healHp) {
+          state.hp = Math.min(state.maxHp, state.hp + sk.healHp);
+          showFloatingDmg("combat-player-box", `+${sk.healHp} HP`, "#2f7d6d");
+          SoundFX.heal();
+          parts.push(`hồi <b>${sk.healHp} HP</b>.`);
+        }
+        if (sk.healCn) {
+          state.cn = Math.min(state.maxCn, state.cn + sk.healCn);
+          SoundFX.heal();
+          parts.push(`bổ sung <b>${sk.healCn} CN</b>.`);
+        }
+        if (sk.shield) {
+          c.playerShield += sk.shield;
+          parts.push(`nhận <b>${sk.shield} giáp</b>.`);
+        }
+        if (sk.dmgBoost) {
+          c.playerBoost += sk.dmgBoost;
+        }
+        if (sk.vuln) {
+          c.enemyVuln = true;
+          parts.push(`khiến địch lộ điểm yếu!`);
+        }
+        if (sk.dodge) {
+          c.playerDodge = true;
+          parts.push(`hóa thân bóng tối tránh đòn kế.`);
+        }
+        if (sk.stun) {
+          c.enemyStun = true;
+          parts.push(`đóng băng địch 1 lượt!`);
+        }
+
+        addCombatLog(parts.join(" "));
+        finishPlayerTurn();
+      }
+
+      function playerBasicAction(kind) {
+        const c = combatState;
+        if (!c || c.busy) return;
+        c.busy = true;
+        if (kind === "strike") {
+          const dmg = dealDamageToEnemy(14 + (state.realm - 1) * 4);
+          state.cn = Math.min(state.maxCn, state.cn + 10);
+          addCombatLog(`Ngươi tung quyền đánh trúng sơ hở, gây <b>${dmg} ST</b> và thu hồi 10 CN.`);
+        } else if (kind === "stone" && state.stones >= 5) {
+          state.stones -= 5;
+          state.cn = Math.min(state.maxCn, state.cn + 38);
+          state.hp = Math.min(state.maxHp, state.hp + 16);
+          showFloatingDmg("combat-player-box", "+38 CN", "#b8862d");
+          SoundFX.heal();
+          addCombatLog(`Ngươi bóp nát 5 Nguyên Thạch, tinh khí dồi dào tràn vào không khiếu (+38 CN, +16 HP)!`);
+        }
+        finishPlayerTurn();
+      }
+
+      function finishPlayerTurn() {
+        renderCombat();
+        const c = combatState;
+        if (c.enemyHp <= 0) {
+          setTimeout(() => winCombat(), 520);
+          return;
+        }
+        setTimeout(() => enemyTurn(), 580);
+      }
+
+      function enemyTurn() {
+        const c = combatState;
+        if (!c) return;
+        if (c.enemyStun) {
+          c.enemyStun = false;
+          addCombatLog(`<span class="text-[#4a90c2]">${c.def.name} bị băng giá giam cầm, mất một lượt!</span>`);
+        } else {
+          const mv = c.nextMove;
+          if (mv.shield) {
+            c.enemyShield += mv.shield;
+          }
+          if (c.playerDodge) {
+            c.playerDodge = false;
+            showFloatingDmg("combat-player-box", "NÉ!", "#b8862d");
+            addCombatLog(`<i>${mv.text}</i> — Nhưng bóng ngươi tan biến như khói, hoàn toàn vô hiệu!`);
+          } else {
+            let dmg = Math.round(c.def.atk * mv.mult);
+            if (c.playerShield > 0) {
+              const abs = Math.min(c.playerShield, dmg);
+              c.playerShield -= abs;
+              dmg -= abs;
+            }
+            state.hp = Math.max(0, state.hp - dmg);
+            showFloatingDmg("combat-player-box", `-${dmg}`, "#b53437");
+            SoundFX.hit();
+            let extra = "";
+            if (mv.drain) {
+              c.enemyHp = Math.min(c.def.maxHp, c.enemyHp + mv.drain);
+              extra = ` Địch hồi ${mv.drain} HP!`;
+            }
+            addCombatLog(`<i>${mv.text}</i> Ngươi trúng <b class="text-[#b53437]">${dmg} ST</b>.${extra}`);
+          }
+        }
+
+        if (state.hp <= 0) {
+          setTimeout(() => loseCombat(), 520);
+          return;
+        }
+
+        c.turn += 1;
+        c.enemyVuln = false;
+        c.nextMove = c.def.moves[c.turn % c.def.moves.length];
+        c.busy = false;
+        renderCombat();
+      }
+
+      function winCombat() {
+        const def = combatState.def;
+        combatState = null;
+        SoundFX.chapter();
+        const notes = applyEffect(def.reward);
+        notes.unshift(`Chiến thắng ${def.name}!`);
+        toast(`Đánh bại ${def.name}!`, "good");
+        addLog(`Đánh bại ${def.name} trong trận đấu pháp.`);
+        goToNode(def.winNext, notes);
+      }
+
+      function loseCombat() {
+        const def = combatState.def;
+        combatState = null;
+        toast(`Trọng thương trước ${def.name}...`, "bad");
+        goToNode(def.loseNext, []);
+      }
+
+      /* =========================================================
+         9. GU REFINEMENT (Hợp Luyện Cổ)
+         ========================================================= */
+      function refineRecipe(recId) {
+        const rec = RECIPES.find((r) => r.id === recId);
+        if (!rec) return;
+        const target = GU_DB[rec.result];
+        if (state.gu.includes(rec.result)) {
+          toast("Ngươi đã sở hữu cổ trùng này rồi.", "info");
+          return;
+        }
+        const hasBase = rec.requires.every((id) => state.gu.includes(id));
+        if (!hasBase) {
+          toast("Thiếu cổ trùng nguyên liệu!", "bad");
+          return;
+        }
+        if (rec.minDemonic && state.demonic < rec.minDemonic) {
+          toast(`Cần Tâm Ma ≥ ${rec.minDemonic} để khống chế cổ trùng ma đạo!`, "bad");
+          return;
+        }
+        if (state.stones < rec.cost) {
+          toast(`Không đủ Nguyên Thạch (cần ${rec.cost} NT).`, "bad");
+          return;
+        }
+        const chance = Math.min(96, rec.baseChance + Math.floor(state.cunning * 0.25));
+        const roll = Math.random() * 100;
+        if (roll <= chance) {
+          state.stones -= rec.cost;
+          state.gu = state.gu.filter((id) => !rec.requires.includes(id));
+          state.gu.push(rec.result);
+          state.cunning = Math.min(100, state.cunning + 4);
+          SoundFX.refineOk();
+          addLog(`Hợp luyện thành công ${target.name}!`);
+          toast(`Hợp luyện thành công: ${target.name}! (+4 Mưu Lược)`, "good");
+        } else {
+          const loss = Math.ceil(rec.cost * 0.5);
+          state.stones -= loss;
+          SoundFX.refineFail();
+          toast(`Hợp luyện thất bại! Tổn hao ${loss} NT (cổ gốc được giữ lại).`, "bad");
+        }
+        updateHUD();
+        if (combatState) renderCombat();
+        saveGame();
+        renderDrawerContent("refine");
+      }
+
+      /* =========================================================
+         10. ENDINGS & REBIRTH
+         ========================================================= */
+      function triggerEnding(endingId) {
+        const end = ENDINGS[endingId];
+        if (!end) return;
+        state.endingId = endingId;
+        if (!meta.endings.includes(endingId)) {
+          meta.endings.push(endingId);
+        }
+        meta.rebirths = (meta.rebirths || 0) + 1;
+        saveMeta();
+        SoundFX.chapter();
+
+        currentSceneMood = endingId === "xuan_thu_luan_hoi" ? "cicada" : endingId === "ma_dao_chi_chu" ? "ice" : "blood";
+        document.getElementById("scene-location").textContent = "Đại Kết Cục · Thanh Mao Sơn";
+        document.getElementById("scene-title").textContent = end.title;
+
+        document.getElementById("story-panel").classList.add("hidden");
+        document.getElementById("combat-panel").classList.add("hidden");
+        document.getElementById("ending-panel").classList.remove("hidden");
+
+        document.getElementById("ending-title").textContent = end.title;
+        document.getElementById("ending-subtitle").textContent = end.subtitle;
+        document.getElementById("ending-text").innerHTML = end.text.join("");
+        document.getElementById("ending-stats").innerHTML = `
+          <div class="p-2.5 rounded border border-[var(--border)] bg-[var(--background)]"><div class="text-[var(--muted-foreground)]">Cảnh Giới</div><div class="font-semibold mt-0.5">${RANK_LABELS[state.realm]}</div></div>
+          <div class="p-2.5 rounded border border-[var(--border)] bg-[var(--background)]"><div class="text-[var(--muted-foreground)]">Cổ Trùng</div><div class="font-semibold mt-0.5 font-mono">${state.gu.length}</div></div>
+          <div class="p-2.5 rounded border border-[var(--border)] bg-[var(--background)]"><div class="text-[var(--muted-foreground)]">Mưu Lược</div><div class="font-semibold mt-0.5 font-mono">${state.cunning}</div></div>
+          <div class="p-2.5 rounded border border-[var(--border)] bg-[var(--background)]"><div class="text-[var(--muted-foreground)]">Tâm Ma</div><div class="font-semibold mt-0.5 font-mono text-[#b53437]">${state.demonic}</div></div>
+        `;
+        try { localStorage.removeItem(SAVE_KEY); } catch {}
+        updateHUD();
+      }
+
+      /* =========================================================
+         11. DRAWER (Profile, Gu, Refine, Log, Codex)
+         ========================================================= */
+      function openDrawer(tab = "gu") {
+        activeDrawerTab = tab;
+        document.getElementById("drawer-backdrop").classList.remove("hidden");
+        renderDrawerContent(tab);
+      }
+      function closeDrawer() {
+        document.getElementById("drawer-backdrop").classList.add("hidden");
+      }
+
+      function renderDrawerContent(tab) {
+        activeDrawerTab = tab;
+        document.querySelectorAll(".drawer-tab").forEach((b) => {
+          const active = b.dataset.tab === tab;
+          b.className = `drawer-tab px-2.5 py-1 rounded text-xs font-medium cursor-pointer ${
+            active
+              ? "bg-[#9e2a2b] text-[#faf7f2]"
+              : "text-[var(--muted-foreground)] hover:bg-[var(--content)] hover:text-[var(--foreground)]"
+          }`;
+        });
+
+        const body = document.getElementById("drawer-body");
+        if (tab === "profile" && state) {
+          body.innerHTML = `
+            <div class="rounded-md border border-[var(--border)] bg-[var(--background)] p-4 space-y-2.5 text-xs">
+              <div class="font-literary text-base font-bold pb-2 border-b border-[var(--card-border)]">Cổ Nguyệt Phương Nguyên</div>
+              <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Tu Vi</span><span class="font-semibold">${RANK_LABELS[state.realm]}</span></div>
+              <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Tư Chất</span><span class="font-semibold">${state.aptitude}</span></div>
+              <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Chân Nguyên</span><span class="font-semibold text-[#2f7d6d]">${essenceType(state.realm)} (${state.cn}/${state.maxCn})</span></div>
+              <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Sinh Lực</span><span class="font-mono">${state.hp}/${state.maxHp}</span></div>
+              <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Nguyên Thạch</span><span class="font-mono text-[#b8862d] font-semibold">${state.stones}</span></div>
+              <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Mưu Lược</span><span class="font-mono">${state.cunning}</span></div>
+              <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Tâm Ma</span><span class="font-mono text-[#b53437]">${state.demonic}</span></div>
+              <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Uy Vọng</span><span class="font-mono">${state.rep}</span></div>
+              <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Số lần Luân Hồi</span><span class="font-mono">${meta.rebirths}</span></div>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Mẹo: Mỗi lần đạt một kết cục (kể cả Xuân Thu Luân Hồi), ngươi sẽ giữ lại Ký Ức Tiền Kiếp tăng Sinh Lực, Chân Nguyên, Mưu Lược và Nguyên Thạch khởi đầu ở kiếp sau!
+            </p>
+          `;
+        } else if (tab === "gu" && state) {
+          body.innerHTML = `
+            <div class="text-xs text-[var(--muted-foreground)] mb-1">Đang chứa <b>${state.gu.length}</b> cổ trùng trong Không Khiếu:</div>
+            ${state.gu.map((gid) => {
+              const g = GU_DB[gid];
+              return `<div class="rounded-md border border-[var(--border)] bg-[var(--background)] p-3 space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-literary font-bold text-sm">${g.name}</span>
+                  <span class="text-xs px-1.5 py-0.5 rounded bg-[var(--content)] border border-[var(--card-border)] font-mono">${RANK_LABELS[g.rank]} · ${g.path}</span>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${g.desc}</p>
+                ${g.combat ? `<div class="text-xs text-[#2f7d6d] font-medium pt-0.5">Đấu pháp: ${g.combat.label} (${g.combat.info}, ${g.combat.cost} CN)</div>` : ""}
+              </div>`;
+            }).join("")}
+          `;
+        } else if (tab === "refine" && state) {
+          body.innerHTML = `
+            <div class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Tiêu hao <b>Nguyên Thạch</b> để hợp luyện cổ trùng lên chuyển số cao hơn. Mưu Lược càng cao, tỷ lệ thành công càng lớn. Nếu thất bại chỉ tổn hao 50% NT.
+              <div class="mt-1 text-[var(--foreground)] font-mono">Nguyên Thạch hiện có: <b class="text-[#b8862d]">${state.stones} NT</b></div>
+            </div>
+            ${RECIPES.map((rec) => {
+              const owned = state.gu.includes(rec.result);
+              const hasBase = rec.requires.every((id) => state.gu.includes(id));
+              const demOk = !rec.minDemonic || state.demonic >= rec.minDemonic;
+              const stoneOk = state.stones >= rec.cost;
+              const chance = Math.min(96, rec.baseChance + Math.floor(state.cunning * 0.25));
+              const can = !owned && hasBase && demOk && stoneOk;
+              const target = GU_DB[rec.result];
+              return `<div class="rounded-md border border-[var(--border)] bg-[var(--background)] p-3 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-literary font-bold text-sm">${target.name}</span>
+                  <span class="text-xs font-mono text-[#2f7d6d]">Tỷ lệ ${chance}%</span>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)] leading-snug">${rec.hint}</p>
+                <div class="flex items-center justify-between pt-1">
+                  <span class="text-xs font-mono text-[#b8862d]">${rec.cost} NT</span>
+                  <button data-refine="${rec.id}" ${can ? "" : "disabled"} class="px-3 py-1 rounded text-xs font-medium ${
+                    owned ? "bg-[var(--content)] text-[var(--muted-foreground)]"
+                    : can ? "bg-[#9e2a2b] hover:bg-[#b53437] text-[#faf7f2] cursor-pointer"
+                    : "bg-[var(--content)] text-[var(--muted-foreground)] opacity-60 cursor-not-allowed"
+                  }">${owned ? "Đã sở hữu" : hasBase ? (demOk ? (stoneOk ? "Hợp Luyện" : "Thiếu NT") : `Cần Tâm Ma ${rec.minDemonic}`) : "Thiếu cổ gốc"}</button>
+                </div>
+              </div>`;
+            }).join("")}
+          `;
+          body.querySelectorAll("[data-refine]").forEach((btn) => {
+            btn.addEventListener("click", () => refineRecipe(btn.dataset.refine));
+          });
+        } else if (tab === "log" && state) {
+          body.innerHTML = state.log.length === 0
+            ? `<div class="text-xs text-[var(--muted-foreground)]">Chưa có ghi chép nào trong kiếp này.</div>`
+            : state.log.map((l) => `
+              <div class="pb-2 border-b border-[var(--card-border)] text-xs">
+                <div class="text-[var(--muted-foreground)] mb-0.5">${l.chapter}</div>
+                <div class="font-literary">${l.text}</div>
+              </div>
+            `).join("");
+        } else {
+          // Codex / Endings
+          body.innerHTML = `
+            <div class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Đã mở khóa <b class="text-[var(--foreground)]">${meta.endings.length}/6</b> Đại Kết Cục · Số lần Luân Hồi: <b class="text-[#b53437]">${meta.rebirths}</b>.
+            </div>
+            ${Object.values(ENDINGS).map((e) => {
+              const unlocked = meta.endings.includes(e.id);
+              return `<div class="rounded-md border border-[var(--border)] bg-[var(--background)] p-3 space-y-1 ${unlocked ? "" : "opacity-65"}">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-literary font-bold text-sm">${unlocked ? e.title : "??? (Chưa mở khóa)"}</span>
+                  <span class="text-xs px-1.5 py-0.5 rounded bg-[var(--content)] border border-[var(--card-border)]">${e.badge}</span>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)]">${unlocked ? e.subtitle : "Khám phá các lựa chọn Chính Đạo, Ma Đạo hoặc Đấu Pháp để mở."}</p>
+              </div>`;
+            }).join("")}
+          `;
+        }
+      }
+
+      /* =========================================================
+         12. CINEMATIC INTRO & LOCAL VIDEO PLAYER
+         ========================================================= */
+      const INTRO_SCENES = [
+        {
+          dur: 4600,
+          mood: "blood",
+          zh: "「五百年岁月沧桑，正道围剿，万劫不复……」",
+          vi: "“Năm trăm năm tang thương, chính đạo vây tiễu, vạn kiếp bất phục……”"
+        },
+        {
+          dur: 4800,
+          mood: "blades",
+          zh: "「世人皆求仁义道德，唯我独行魔道，只问长生！」",
+          vi: "“Thế nhân đều cầu nhân nghĩa đạo đức, duy ta độc hành ma đạo, chỉ cầu trường sinh!”"
+        },
+        {
+          dur: 5400,
+          mood: "cicada_burst",
+          zh: "「春秋蝉——逆转光阴，重返少年！」",
+          vi: "“Xuân Thu Thiền — nghịch chuyển quang âm, trùng sinh thiếu niên!”"
+        },
+        {
+          dur: 4800,
+          mood: "rain",
+          zh: "「青茅山雨夜，十五岁开窍前夕……」",
+          vi: "“Đêm mưa Thanh Mao Sơn, đêm trước lễ Khai Khiếu năm mười lăm tuổi……”"
+        },
+        {
+          dur: 4800,
+          mood: "embers",
+          zh: "「天地不仁，以万物为刍狗。这一世，绝不回头！」",
+          vi: "“Trời đất bất nhân, coi vạn vật như chó rơm. Kiếp này, tuyệt không quay đầu!”"
+        },
+        {
+          dur: 3400,
+          mood: "title",
+          zh: "",
+          vi: ""
+        }
+      ];
+
+      let localVideoUrl = null;
+      let introTtsEnabled = true;
+      let introRun = null;
+
+      function speakChineseLine(text) {
+        if (!introTtsEnabled || !SoundFX.isEnabled() || !text) return;
+        if (!("speechSynthesis" in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text.replace(/[「」]/g, ""));
+          u.lang = "zh-CN";
+          u.rate = 0.88;
+          u.pitch = 0.82;
+          const voices = window.speechSynthesis.getVoices();
+          const zhVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("zh"));
+          if (zhVoice) u.voice = zhVoice;
+          window.speechSynthesis.speak(u);
+        } catch {}
+      }
+
+      function playIntroSceneScore(idx) {
+        if (!SoundFX.isEnabled()) return;
+        const notesByScene = [
+          [196.0, 220.0, 261.6, 293.7],
+          [220.0, 261.6, 329.6, 392.0, 440.0],
+          [523.3, 392.0, 659.3, 784.0, 523.3],
+          [293.7, 329.6, 392.0, 293.7],
+          [261.6, 329.6, 440.0, 523.3, 659.3],
+          [130.8, 261.6, 392.0, 523.3]
+        ];
+        const seq = notesByScene[idx] || [261.6, 392.0];
+        SoundFX.drum(0, idx === 2 ? 150 : 110, idx === 2 ? 0.34 : 0.24);
+        seq.forEach((f, i) => {
+          const type = (idx === 2 && i === 0) ? "sawtooth" : "triangle";
+          SoundFX.note(f, 1.35, 0.20, type, i * 0.45);
+          SoundFX.note(f * 0.5, 1.4, 0.10, "sine", i * 0.45);
+        });
+      }
+
+      function drawIntroFrame(ts) {
+        if (!introRun || introRun.isLocalVideo) return;
+        const canvas = document.getElementById("intro-canvas");
+        if (!canvas) return;
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.floor(rect.width * dpr);
+        const h = Math.floor(rect.height * dpr);
+        if (canvas.width !== w || canvas.height !== h) {
+          canvas.width = w;
+          canvas.height = h;
+        }
+        const ctx = canvas.getContext("2d");
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        const W = rect.width;
+        const H = rect.height;
+
+        const elapsed = performance.now() - introRun.startMs;
+        let acc = 0;
+        let sceneIdx = INTRO_SCENES.length - 1;
+        let sceneLocal = 0;
+        for (let i = 0; i < INTRO_SCENES.length; i++) {
+          if (elapsed < acc + INTRO_SCENES[i].dur) {
+            sceneIdx = i;
+            sceneLocal = (elapsed - acc) / INTRO_SCENES[i].dur;
+            break;
+          }
+          acc += INTRO_SCENES[i].dur;
+        }
+
+        const sc = INTRO_SCENES[sceneIdx];
+        if (introRun.lastSceneIdx !== sceneIdx) {
+          introRun.lastSceneIdx = sceneIdx;
+          document.getElementById("intro-scene-idx").textContent = `${sceneIdx + 1} / ${INTRO_SCENES.length}`;
+          document.getElementById("intro-zh").textContent = sc.zh;
+          document.getElementById("intro-vi").textContent = sc.vi;
+          document.getElementById("intro-center-title").classList.toggle("hidden", sc.mood !== "title");
+          if (sc.zh) speakChineseLine(sc.zh);
+        }
+
+        const totalPct = Math.min(100, (elapsed / introRun.totalMs) * 100);
+        document.getElementById("intro-progress-bar").style.width = `${totalPct}%`;
+
+        // Base atmospheric gradient
+        const grad = ctx.createLinearGradient(0, 0, 0, H);
+        if (sc.mood === "blood" || sc.mood === "blades") {
+          grad.addColorStop(0, "#12080a");
+          grad.addColorStop(0.55, "#2b0d12");
+          grad.addColorStop(1, "#090608");
+        } else if (sc.mood === "cicada_burst") {
+          grad.addColorStop(0, "#1c120b");
+          grad.addColorStop(0.5, "#361812");
+          grad.addColorStop(1, "#0c090a");
+        } else if (sc.mood === "rain") {
+          grad.addColorStop(0, "#0b1218");
+          grad.addColorStop(0.6, "#15232b");
+          grad.addColorStop(1, "#080c10");
+        } else {
+          grad.addColorStop(0, "#120f0d");
+          grad.addColorStop(0.55, "#1f1512");
+          grad.addColorStop(1, "#090808");
+        }
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Slow cinematic camera zoom
+        const zoom = 1 + sceneLocal * 0.06;
+        ctx.save();
+        ctx.translate(W / 2, H / 2);
+        ctx.scale(zoom, zoom);
+        ctx.translate(-W / 2, -H / 2);
+
+        // Blood moon / Golden sun disc
+        if (sc.mood === "blood" || sc.mood === "blades" || sc.mood === "title") {
+          const mx = W * 0.5;
+          const my = H * 0.36;
+          const mr = Math.min(W, H) * 0.19;
+          const g = ctx.createRadialGradient(mx, my, mr * 0.2, mx, my, mr * 2.5);
+          g.addColorStop(0, sc.mood === "title" ? "rgba(229,184,105,0.45)" : "rgba(181,52,55,0.68)");
+          g.addColorStop(1, "rgba(0,0,0,0)");
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(mx, my, mr * 2.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Ink mountains
+        ctx.fillStyle = "rgba(8, 8, 10, 0.85)";
+        ctx.beginPath();
+        ctx.moveTo(0, H);
+        for (let i = 0; i <= 40; i++) {
+          const x = (i / 40) * W;
+          const y = H * 0.72 - Math.abs(Math.sin(i * 0.35 + sceneIdx)) * H * 0.22;
+          ctx.lineTo(x, y);
+        }
+        ctx.lineTo(W, H);
+        ctx.closePath();
+        ctx.fill();
+
+        // Scene-specific dramatic elements
+        if (sc.mood === "blood" || sc.mood === "blades") {
+          // Fang Yuan silhouette kneeling on peak
+          const cx = W * 0.5;
+          const cy = H * 0.68;
+          ctx.fillStyle = "#060506";
+          ctx.beginPath();
+          ctx.arc(cx, cy - 38, 11, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.moveTo(cx - 18, cy + 16);
+          ctx.lineTo(cx - 10, cy - 26);
+          ctx.lineTo(cx + 10, cy - 26);
+          ctx.lineTo(cx + 26, cy + 16);
+          ctx.closePath();
+          ctx.fill();
+
+          if (sc.mood === "blades") {
+            for (let k = 0; k < 7; k++) {
+              const p = ((sceneLocal * 2.2 + k * 0.17) % 1);
+              const bx = p * W;
+              const by = H * (0.2 + (k % 4) * 0.14);
+              ctx.strokeStyle = k % 2 === 0 ? "rgba(229,184,105,0.75)" : "rgba(181,52,55,0.85)";
+              ctx.lineWidth = 2;
+              ctx.beginPath();
+              ctx.moveTo(bx - 70, by - 16);
+              ctx.lineTo(bx + 30, by + 6);
+              ctx.stroke();
+            }
+          }
+        } else if (sc.mood === "cicada_burst") {
+          const cx = W * 0.5;
+          const cy = H * 0.44;
+          // Expanding time ripples
+          for (let r = 0; r < 4; r++) {
+            const rp = (sceneLocal * 1.8 + r * 0.25) % 1;
+            ctx.strokeStyle = `rgba(229, 184, 105, ${(1 - rp) * 0.7})`;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(cx, cy, rp * Math.min(W, H) * 0.48, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+          // Glowing Xuan Thu Thien wings
+          const wingOpen = Math.sin(Math.min(1, sceneLocal * 1.4) * Math.PI * 0.5);
+          ctx.strokeStyle = "#e5b869";
+          ctx.fillStyle = "rgba(181, 52, 55, 0.55)";
+          ctx.lineWidth = 2;
+          [-1, 1].forEach((dir) => {
+            ctx.beginPath();
+            ctx.ellipse(cx + dir * 34 * wingOpen, cy, 42 * wingOpen + 6, 18, dir * 0.45, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+          });
+          ctx.fillStyle = "#e5b869";
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, 10, 26, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (sceneLocal > 0.78) {
+            const flash = (sceneLocal - 0.78) / 0.22;
+            ctx.fillStyle = `rgba(250, 244, 232, ${flash * 0.75})`;
+            ctx.fillRect(0, 0, W, H);
+          }
+        } else if (sc.mood === "rain") {
+          ctx.strokeStyle = "rgba(180, 215, 225, 0.28)";
+          ctx.lineWidth = 1;
+          for (let i = 0; i < 45; i++) {
+            const rx = ((i * 97 + ts * 0.08) % W);
+            const ry = ((i * 61 + ts * 0.42) % H);
+            ctx.beginPath();
+            ctx.moveTo(rx, ry);
+            ctx.lineTo(rx - 4, ry + 18);
+            ctx.stroke();
+          }
+        }
+
+        // Embers / snow particles
+        particles.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy * 1.1;
+          if (p.y > 1.05) { p.y = -0.05; p.x = Math.random(); }
+          ctx.fillStyle = sc.mood === "rain"
+            ? `rgba(170, 210, 220, ${p.a * 0.4})`
+            : sc.mood === "cicada_burst" || sc.mood === "embers" || sc.mood === "title"
+            ? `rgba(229, 184, 105, ${p.a * 0.8})`
+            : `rgba(195, 55, 58, ${p.a * 0.75})`;
+          ctx.beginPath();
+          ctx.arc(p.x * W, p.y * H, p.s, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        ctx.restore();
+
+        // Crossfade veil between scenes
+        const fadeIn = Math.min(1, sceneLocal / 0.14);
+        const fadeOut = Math.min(1, (1 - sceneLocal) / 0.12);
+        const alpha = 1 - Math.min(fadeIn, fadeOut);
+        if (alpha > 0.02) {
+          ctx.fillStyle = `rgba(8, 7, 9, ${alpha * 0.85})`;
+          ctx.fillRect(0, 0, W, H);
+        }
+
+        ctx.restore();
+
+        if (elapsed >= introRun.totalMs) {
+          finishIntro();
+        }
+      }
+
+      function startIntro(onDone) {
+        SoundFX.unlock();
+        const introSec = document.getElementById("intro-screen");
+        const canvas = document.getElementById("intro-canvas");
+        const videoEl = document.getElementById("intro-local-video");
+
+        document.getElementById("title-screen").classList.add("hidden");
+        introSec.classList.remove("hidden");
+        document.getElementById("intro-center-title").classList.add("hidden");
+
+        if (localVideoUrl) {
+          canvas.classList.add("hidden");
+          videoEl.classList.remove("hidden");
+          document.getElementById("intro-subtitles-wrap").classList.add("hidden");
+          document.getElementById("btn-intro-tts").classList.add("hidden");
+          document.getElementById("intro-scene-idx").textContent = "VIDEO";
+          introRun = { isLocalVideo: true, onDone };
+          videoEl.src = localVideoUrl;
+          videoEl.currentTime = 0;
+          videoEl.muted = false;
+          videoEl.volume = 1.0;
+          videoEl.onended = () => finishIntro();
+          videoEl.onerror = () => {
+            toast("Trình duyệt không giải mã được codec video này. Chuyển sang Intro mặc định!", "bad");
+            videoEl.classList.add("hidden");
+            canvas.classList.remove("hidden");
+            document.getElementById("intro-subtitles-wrap").classList.remove("hidden");
+            startBuiltInIntro(onDone);
+          };
+          videoEl.play().catch(() => {});
+        } else {
+          videoEl.classList.add("hidden");
+          canvas.classList.remove("hidden");
+          document.getElementById("intro-subtitles-wrap").classList.remove("hidden");
+          document.getElementById("btn-intro-tts").classList.remove("hidden");
+          startBuiltInIntro(onDone);
+        }
+      }
+
+      function startBuiltInIntro(onDone) {
+        const totalMs = INTRO_SCENES.reduce((s, x) => s + x.dur, 0);
+        introRun = {
+          isLocalVideo: false,
+          startMs: performance.now(),
+          totalMs,
+          lastSceneIdx: 0,
+          onDone
+        };
+        const sc0 = INTRO_SCENES[0];
+        document.getElementById("intro-scene-idx").textContent = `1 / ${INTRO_SCENES.length}`;
+        document.getElementById("intro-zh").textContent = sc0.zh;
+        document.getElementById("intro-vi").textContent = sc0.vi;
+        SoundFX.startIntroAudio();
+        if (sc0.zh) speakChineseLine(sc0.zh);
+      }
+
+      function finishIntro() {
+        if (!introRun) return;
+        const cb = introRun.onDone;
+        introRun = null;
+        SoundFX.stopIntroAudio();
+        try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch {}
+        const videoEl = document.getElementById("intro-local-video");
+        videoEl.pause();
+        videoEl.removeAttribute("src");
+        document.getElementById("intro-screen").classList.add("hidden");
+        if (cb) cb();
+      }
+
+      /* =========================================================
+         13. START, CONTINUE, EVENT WIRING
+         ========================================================= */
+      function showTitleScreen() {
+        finishTyping();
+        document.getElementById("game-screen").classList.add("hidden");
+        document.getElementById("title-screen").classList.remove("hidden");
+        const saved = loadGame();
+        document.getElementById("btn-continue").classList.toggle("hidden", !saved || Boolean(saved.endingId));
+        document.getElementById("title-ending-count").textContent = `${meta.endings.length}/6`;
+        if (meta.rebirths > 0) {
+          document.getElementById("ng-plus-badge").classList.remove("hidden");
+          document.getElementById("ng-plus-count").textContent = meta.rebirths;
+        }
+      }
+
+      function enterGame(loadedState = null) {
+        state = loadedState || freshState();
+        combatState = null;
+        document.getElementById("title-screen").classList.add("hidden");
+        document.getElementById("game-screen").classList.remove("hidden");
+        SoundFX.chapter();
+        goToNode(state.nodeId);
+      }
+
+      function init() {
+        showTitleScreen();
+
+        document.getElementById("btn-new-game").addEventListener("click", () => {
+          startIntro(() => enterGame(null));
+        });
+        document.getElementById("btn-play-intro").addEventListener("click", () => {
+          startIntro(() => showTitleScreen());
+        });
+        document.getElementById("btn-test-sound").addEventListener("click", () => {
+          SoundFX.unlock();
+          SoundFX.chapter();
+          toast("Đã phát tiếng trống & cổ cầm thử nghiệm!");
+        });
+        document.getElementById("btn-intro-skip").addEventListener("click", finishIntro);
+        document.getElementById("btn-intro-tts").addEventListener("click", () => {
+          introTtsEnabled = !introTtsEnabled;
+          document.getElementById("intro-tts-label").textContent = introTtsEnabled ? "Bật" : "Tắt";
+          if (!introTtsEnabled && "speechSynthesis" in window) window.speechSynthesis.cancel();
+        });
+
+        document.getElementById("input-local-video").addEventListener("change", (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          if (localVideoUrl) URL.revokeObjectURL(localVideoUrl);
+          localVideoUrl = URL.createObjectURL(file);
+          document.getElementById("local-video-name").textContent = file.name;
+          document.getElementById("local-video-badge").classList.remove("hidden");
+          toast(`Đã nạp video intro: ${file.name}`, "good");
+        });
+        document.getElementById("btn-clear-local-video").addEventListener("click", () => {
+          if (localVideoUrl) URL.revokeObjectURL(localVideoUrl);
+          localVideoUrl = null;
+          document.getElementById("input-local-video").value = "";
+          document.getElementById("local-video-badge").classList.add("hidden");
+          toast("Đã gỡ video máy, quay lại Intro thủy mặc.");
+        });
+
+        document.getElementById("btn-continue").addEventListener("click", () => {
+          const s = loadGame();
+          if (s) enterGame(s);
+        });
+        document.getElementById("btn-home").addEventListener("click", showTitleScreen);
+        document.getElementById("btn-skip-text").addEventListener("click", finishTyping);
+        document.getElementById("story-text").addEventListener("click", finishTyping);
+
+        document.getElementById("btn-drawer-gu").addEventListener("click", () => openDrawer("gu"));
+        document.getElementById("btn-drawer-refine").addEventListener("click", () => openDrawer("refine"));
+        document.getElementById("btn-drawer-refine-m").addEventListener("click", () => openDrawer("refine"));
+        document.getElementById("side-open-refine").addEventListener("click", () => openDrawer("refine"));
+        document.getElementById("btn-open-log").addEventListener("click", () => openDrawer("log"));
+        document.getElementById("btn-open-codex").addEventListener("click", () => openDrawer("codex"));
+        document.getElementById("btn-open-codex-title").addEventListener("click", () => {
+          if (!state) state = freshState();
+          openDrawer("codex");
+        });
+        document.getElementById("btn-ending-codex").addEventListener("click", () => openDrawer("codex"));
+        document.getElementById("btn-close-drawer").addEventListener("click", closeDrawer);
+        document.getElementById("drawer-backdrop").addEventListener("click", (e) => {
+          if (e.target.id === "drawer-backdrop") closeDrawer();
+        });
+        document.querySelectorAll(".drawer-tab").forEach((b) => {
+          b.addEventListener("click", () => renderDrawerContent(b.dataset.tab));
+        });
+
+        const toggleSoundUI = () => {
+          const on = SoundFX.toggle();
+          document.getElementById("sound-label-title").textContent = on ? "Bật" : "Tắt";
+          document.getElementById("btn-sound").style.opacity = on ? "1" : "0.45";
+          toast(on ? "Đã bật âm thanh cổ cầm" : "Đã tắt âm thanh");
+        };
+        document.getElementById("btn-sound").addEventListener("click", toggleSoundUI);
+        document.getElementById("btn-sound-title").addEventListener("click", toggleSoundUI);
+
+        document.getElementById("btn-rebirth").addEventListener("click", () => enterGame(null));
+        document.getElementById("btn-restart").addEventListener("click", () => enterGame(null));
+
+        // Keyboard shortcuts: 1-4 for story choices, Space/Enter to skip typing/intro, Escape closes drawer/intro
+        window.addEventListener("keydown", (e) => {
+          if (!document.getElementById("intro-screen").classList.contains("hidden")) {
+            if (e.key === "Escape" || e.key === " " || e.key === "Enter") {
+              e.preventDefault();
+              finishIntro();
+            }
+            return;
+          }
+          if (e.key === "Escape") { closeDrawer(); return; }
+          if (document.getElementById("game-screen").classList.contains("hidden")) return;
+          if (!document.getElementById("drawer-backdrop").classList.contains("hidden")) return;
+          if (!document.getElementById("story-panel").classList.contains("hidden")) {
+            if (e.key === " " || e.key === "Enter") {
+              if (typingTimer) { e.preventDefault(); finishTyping(); }
+            }
+            if (["1", "2", "3", "4"].includes(e.key)) {
+              const buttons = document.querySelectorAll("#choices-list button:not(:disabled)");
+              const target = document.querySelectorAll("#choices-list button")[parseInt(e.key, 10) - 1];
+              if (target && !target.disabled && buttons.length > 0) target.click();
+            }
+          }
+        });
+
+        window.addEventListener("themechange", () => {
+          drawInkLandscape(document.getElementById("title-canvas"), "cicada", performance.now());
+          drawInkLandscape(document.getElementById("scene-canvas"), currentSceneMood, performance.now());
+        });
+
+        rafId = requestAnimationFrame(animateCanvases);
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
